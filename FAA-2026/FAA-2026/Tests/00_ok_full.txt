@@ -1,0 +1,37 @@
+** Final full compiler test **
+function int sum_array(int[] arr, int len):
+    set int idx = 0;
+    set int total = 0;
+    loop (idx < len):
+        set total = total + arr[idx];
+        set idx = idx + 1;
+    end;
+    return total;
+end;
+
+function str make_label(str prefix, int num):
+    set str num_s = to_str(num);
+    if (prefix == ''):
+        return copy(num_s);
+    else:
+        print prefix;
+        return copy(num_s);
+    end;
+end;
+
+START;
+    set int[4] nums;
+    set int oct_val = 12x0;
+    set int i = 0;
+    set nums[0] = oct_val;
+    set nums[1] = pow(2, 3);
+    set nums[i + 2] = (10 + 5) * 2 - (-4) + -4;
+    set nums[3] = (if (oct_val == 10) then 100 / 4 else 0) + 5;
+    set int total_sum = sum_array(nums, 4);
+    if (total_sum > 40) then set nums[0] = total_sum else set nums[0] = 0;
+    set str raw_num = '15';
+    set int parsed = to_int(raw_num);
+    set str label = make_label('Result:', nums[0] + parsed);
+    print label;
+    print 'Result:';
+END;

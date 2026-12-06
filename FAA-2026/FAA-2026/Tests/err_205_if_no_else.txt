@@ -1,0 +1,4 @@
+START;
+    set int x = 1;
+    if (x == 1) then set x = 2;
+END;

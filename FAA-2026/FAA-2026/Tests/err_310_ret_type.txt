@@ -1,0 +1,5 @@
+function int f():
+    return 'str';
+end;
+START;
+END;

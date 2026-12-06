@@ -1,0 +1,3 @@
+START;
+    return 0;
+END;

@@ -1,0 +1,6 @@
+function int f(int a, int b):
+    return a;
+end;
+START;
+    set int x = f(1, , 2);
+END;

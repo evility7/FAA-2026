@@ -1,0 +1,3 @@
+START;
+    set int x = 10 % 0;
+END;

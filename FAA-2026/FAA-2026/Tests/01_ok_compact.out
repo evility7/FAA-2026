@@ -1,0 +1,18 @@
+
+ТАБЛИЦА ИДЕНТИФИКАТОРОВ
+
+№    Идентификатор   Тип     Вид     Область Индекс ТЛ   Значение
+0    f               INT     FUNC    0       2           -
+1    a               INT     PAR     1       5           -
+2    b               INT     PAR     1       8           -
+3    2               INT     LIT     0       18          2
+4    x               INT     VAR     2       31          0
+5    3               INT     LIT     0       35          3
+6    4               INT     LIT     0       37          4
+7    s               STR     VAR     2       42          ''
+8    L9              STR     LIT     0       44          ''
+9    copy            STR     FUNC    0       -1          -
+10   to_int          INT     FUNC    0       -1          -
+11   to_str          STR     FUNC    0       -1          -
+12   pow             INT     FUNC    0       -1          -
+

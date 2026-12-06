@@ -1,0 +1,3 @@
+function int f(int a);
+START;
+END;

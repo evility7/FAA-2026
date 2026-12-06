@@ -1,0 +1,4 @@
+START;
+    set int x = 1;
+    set int x = 2;
+END;

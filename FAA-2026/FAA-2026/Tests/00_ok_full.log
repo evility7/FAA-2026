@@ -1,0 +1,46 @@
+---- Протокол ------ 06.12.2026 20:27:47-----
+---- Параметры ------
+-log: D:\2_course\1_semestr\КПО (Конструирование программного обеспечения)\FAA-2026\FAA-2026\FAA-2026\Tests\00_ok_full.log
+-out: D:\2_course\1_semestr\КПО (Конструирование программного обеспечения)\FAA-2026\FAA-2026\FAA-2026\Tests\00_ok_full.out
+-in:  Tests\00_ok_full.txt
+---- Исходные данные ------
+Всего символов : 976
+Всего строк    : 38
+Пропущено      : 0
+
+
+  2: fti(t[]i,ti):
+  3: sti=l;
+  4: sti=l;
+  5: wiic:##
+  6: si=iii]v;#
+  7: si=ilv;
+  8: n;
+  9: ri;
+ 10: n;
+ 12: fti(ti,ti):
+ 13: sti=i@1i;#
+ 14: uilc:##
+ 15: ri@1i;#
+ 16: e:
+ 17: pi;
+ 18: ri@1i;#
+ 19: n;
+ 20: n;
+ 22: a;
+ 23: st[l]i;
+ 24: sti=l;
+ 25: sti=l;
+ 26: si[l]=i;
+ 27: si[l]=ll@2i;##
+ 28: si[ilv]=llvlvl--l-v;####
+ 29: si[l]=ilc?llv:l!lv;####
+ 30: sti=il@2i;##
+ 31: ilc?si[l]=iil]l;#######
+ 32: sti=l;
+ 33: sti=i@1i;#
+ 34: sti=lil]iv@2i;###
+ 35: pi;
+ 36: pl;
+ 37: b;
+

@@ -1,0 +1,4 @@
+START;
+    set int[3] arr;
+    set int x = arr + 1;
+END;

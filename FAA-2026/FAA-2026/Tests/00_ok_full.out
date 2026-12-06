@@ -1,0 +1,37 @@
+
+ТАБЛИЦА ИДЕНТИФИКАТОРОВ
+
+№    Идентификатор   Тип     Вид     Область Индекс ТЛ   Значение
+0    sum_array       INT     FUNC    0       2           -
+1    arr             INT     PAR     1       7           [0]
+2    len             INT     PAR     1       10          -
+3    idx             INT     VAR     1       15          0
+4    0               INT     LIT     0       17          0
+5    total           INT     VAR     1       21          0
+6    1               INT     LIT     0       47          1
+7    make_label      STR     FUNC    0       58          -
+8    prefix          STR     PAR     3       61          -
+9    num             INT     PAR     3       64          -
+10   num_s           STR     VAR     3       69          ''
+11   to_str          STR     FUNC    0       71          -
+12   L13             STR     LIT     0       80          ''
+13   copy            STR     FUNC    0       84          -
+14   4               INT     LIT     0       109         4
+15   nums            INT     VAR     6       111         [4]
+16   oct_val         INT     VAR     6       115         0
+17   12x0            INT     LIT     0       117         10
+18   i               INT     VAR     6       121         0
+19   pow             INT     FUNC    0       139         -
+20   2               INT     LIT     0       141         2
+21   3               INT     LIT     0       143         3
+22   5               INT     LIT     0       157         5
+23   100             INT     LIT     0       184         100
+24   total_sum       INT     VAR     6       195         0
+25   40              INT     LIT     0       208         40
+26   raw_num         STR     VAR     6       229         ''
+27   L28             STR     LIT     0       231         "15"
+28   parsed          INT     VAR     6       235         0
+29   to_int          INT     FUNC    0       237         -
+30   label           STR     VAR     6       244         ''
+31   L32             STR     LIT     0       248         "Result:"
+

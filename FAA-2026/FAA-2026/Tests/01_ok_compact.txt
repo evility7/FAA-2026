@@ -1,0 +1,2 @@
+function int f(int a,int b):return(a+b)*2-(-a);end;
+START;set int x=f(3,4);set str s='';print s;END;

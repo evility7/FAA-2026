@@ -1,0 +1,4 @@
+START;
+    set int[3] arr;
+    set arr[-1] = 1;
+END;

@@ -1,0 +1,4 @@
+START;
+    set int x = 0;
+    input x;
+END;
