@@ -104,13 +104,15 @@ namespace Log
             char time_str[100];
             std::strftime(time_str, sizeof(time_str), "%d.%m.%Y %H:%M:%S", &now);
 
-            *(log.stream) << "---- Протокол ------ " << time_str << "-----\n";
+            *(log.stream) << "---- Протокол ------ " << time_str << " -----\n";
         }
     }
+
     void WriteTables(LOG log, LT::LexTable& lextable)
     {
         if (!log.stream || !log.stream->is_open()) return;
 
+        *(log.stream) << "---- Таблица лексем (после ОПЗ) ------";
         int currentLine = -1;
         for (int i = 0; i < lextable.size; i++)
         {
@@ -125,9 +127,86 @@ namespace Log
             {
                 *(log.stream) << (int)lextable.table[i].op;
             }
-
         }
         *(log.stream) << "\n\n";
+    }
+
+    void WriteIdTable(LOG log, IT::IdTable& idtable)
+    {
+        if (!log.stream || !log.stream->is_open()) return;
+
+        *(log.stream) << "---- Таблица идентификаторов ------\n";
+        *(log.stream) << std::left
+            << std::setw(5) << "№"
+            << std::setw(18) << "Идентификатор"
+            << std::setw(10) << "Тип"
+            << std::setw(10) << "Вид"
+            << std::setw(10) << "Область"
+            << std::setw(12) << "Индекс ТЛ"
+            << "Значение\n";
+
+        for (int i = 0; i < idtable.size; i++)
+        {
+            const char* data_type_str = "UNTYPE";
+            switch (idtable.table[i].iddatatype) {
+            case IT::INT:    data_type_str = "INT"; break;
+            case IT::STR:    data_type_str = "STR"; break;
+            default:         data_type_str = "UNTYPE"; break;
+            }
+
+            const char* id_type_str = "UNDEF";
+            switch (idtable.table[i].idtype) {
+            case IT::V:     id_type_str = "VAR"; break;
+            case IT::F:     id_type_str = "FUNC"; break;
+            case IT::P:     id_type_str = "PAR"; break;
+            case IT::L:     id_type_str = "LIT"; break;
+            default:        id_type_str = "UNDEF"; break;
+            }
+
+            *(log.stream) << std::left
+                << std::setw(5) << i
+                << std::setw(18) << idtable.table[i].id
+                << std::setw(10) << data_type_str
+                << std::setw(10) << id_type_str
+                << std::setw(10) << idtable.table[i].scopeId
+                << std::setw(12) << idtable.table[i].idxfirstLE;
+
+            if (idtable.table[i].is_array)
+            {
+                int arr_size = (idtable.table[i].iddatatype == IT::INT)
+                    ? idtable.table[i].value.varr_int.size
+                    : idtable.table[i].value.varr_str.size;
+                *(log.stream) << "[" << arr_size << "]";
+            }
+            else if (idtable.table[i].iddatatype == IT::INT)
+            {
+                if (idtable.table[i].idtype == IT::L || idtable.table[i].idtype == IT::V)
+                    *(log.stream) << idtable.table[i].value.vint;
+                else
+                    *(log.stream) << "-";
+            }
+            else if (idtable.table[i].iddatatype == IT::STR)
+            {
+                if (idtable.table[i].idtype == IT::L || idtable.table[i].idtype == IT::V)
+                {
+                    if (idtable.table[i].value.vstr.str[0] != '\0')
+                        *(log.stream) << "\"" << idtable.table[i].value.vstr.str << "\"";
+                    else
+                        *(log.stream) << "''";
+                }
+                else
+                {
+                    *(log.stream) << "-";
+                }
+            }
+            else
+            {
+                *(log.stream) << "-";
+            }
+
+            *(log.stream) << "\n";
+        }
+        *(log.stream) << "\n";
     }
 
     void WriteParm(LOG log, Parm::PARM parm)
@@ -136,20 +215,12 @@ namespace Log
         {
             *(log.stream) << "---- Параметры ------\n";
             *(log.stream) << "-log: ";
-
             WriteCharRow(*(log.stream), parm.log);
-
-            *(log.stream) << "\n";
-            *(log.stream) << "-out: ";
-
+            *(log.stream) << "\n-out: ";
             WriteCharRow(*(log.stream), parm.out);
-
-            *(log.stream) << "\n";
-            *(log.stream) << "-in:  ";
-
+            *(log.stream) << "\n-in:  ";
             WriteCharRow(*(log.stream), parm.in);
-
-            *(log.stream) << "\n";
+            *(log.stream) << "\n\n";
         }
     }
 
@@ -169,7 +240,7 @@ namespace Log
         if (log.stream && log.stream->is_open())
         {
             *(log.stream) << "Ошибка " << error.id << ": " << error.message << ", ";
-            *(log.stream) << "cтрока " << error.inext.line << ", ";
+            *(log.stream) << "строка " << error.inext.line << ", ";
             *(log.stream) << "позиция " << error.inext.col << "\n";
         }
     }

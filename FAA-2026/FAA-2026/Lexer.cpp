@@ -110,10 +110,10 @@ namespace Lex
         }
 
         errno = 0;
-        char* endptr = nullptr;
-        long long val = std::strtoll(buf, &endptr, base);
+        char* end_ptr = nullptr;
+        long long val = std::strtoll(buf, &end_ptr, base);
 
-        if (errno == ERANGE || endptr == buf || *endptr != '\0' ||
+        if (errno == ERANGE || end_ptr == buf || *end_ptr != '\0' ||
             val > (long long)INT_MAX || val < (long long)INT_MIN) {
             throw ERROR_THROW_IN(102, line, col);
         }
@@ -128,18 +128,18 @@ namespace Lex
             }
         }
 
-        IT::Entry itEntry;
-        std::memset(&itEntry, 0, sizeof(itEntry));
-        itEntry.idxfirstLE = lextable.size;
-        strncpy_s(itEntry.id, sizeof(itEntry.id), token, _TRUNCATE);
+        IT::Entry it_entry;
+        std::memset(&it_entry, 0, sizeof(it_entry));
+        it_entry.idxfirstLE = lextable.size;
+        strncpy_s(it_entry.id, sizeof(it_entry.id), token, _TRUNCATE);
 
-        itEntry.idtype = IT::L;
-        itEntry.iddatatype = IT::INT;
-        itEntry.is_array = false;
-        itEntry.scopeId = 0;
-        itEntry.value.vint = int_val;
+        it_entry.idtype = IT::L;
+        it_entry.iddatatype = IT::INT;
+        it_entry.is_array = false;
+        it_entry.scopeId = 0;
+        it_entry.value.vint = int_val;
 
-        IT::Add(idtable, itEntry);
+        IT::Add(idtable, it_entry);
         return idtable.size - 1;
     }
 
@@ -180,20 +180,20 @@ namespace Lex
             }
         }
 
-        IT::Entry itEntry;
-        std::memset(&itEntry, 0, sizeof(itEntry));
-        itEntry.idxfirstLE = lextable.size;
-        itEntry.idtype = IT::L;
-        itEntry.iddatatype = IT::STR;
-        itEntry.is_array = false;
-        itEntry.scopeId = 0;
+        IT::Entry it_entry;
+        std::memset(&it_entry, 0, sizeof(it_entry));
+        it_entry.idxfirstLE = lextable.size;
+        it_entry.idtype = IT::L;
+        it_entry.iddatatype = IT::STR;
+        it_entry.is_array = false;
+        it_entry.scopeId = 0;
 
-        itEntry.value.vstr.len = (unsigned char)str_len;
-        strncpy_s(itEntry.value.vstr.str, TI_STR_MAXSIZE, str_buf, _TRUNCATE);
+        it_entry.value.vstr.len = (unsigned char)str_len;
+        strncpy_s(it_entry.value.vstr.str, TI_STR_MAXSIZE, str_buf, _TRUNCATE);
 
-        snprintf(itEntry.id, sizeof(itEntry.id), "L%d", idtable.size + 1);
+        snprintf(it_entry.id, sizeof(it_entry.id), "L%d", idtable.size + 1);
 
-        IT::Add(idtable, itEntry);
+        IT::Add(idtable, it_entry);
 
         LT::Entry entry(LEX_LITERAL, current_line, idtable.size - 1, '\0');
         LT::Add(lextable, entry);
@@ -285,8 +285,14 @@ namespace Lex
             is_declaration = true;
             is_array = false;
             array_size = 0;
-            if (std::strcmp(token, "int") == 0) current_type = IT::INT;
-            else if (std::strcmp(token, "str") == 0) current_type = IT::STR;
+
+            if (std::strcmp(token, "int") == 0) {
+                current_type = IT::INT;
+            }
+            else if (std::strcmp(token, "str") == 0) {
+                current_type = IT::STR;
+            }
+
             break;
 
         case LEX_LITERAL:
@@ -431,6 +437,7 @@ namespace Lex
                 token[token_idx++] = ch;
                 current_col++;
                 token_start_col = current_col;
+
                 if ((ch == '=' || ch == '!') && i + 1 < in.size && in.text[i + 1] == '=') {
                     token[token_idx++] = in.text[i + 1];
                     i++;
@@ -441,6 +448,7 @@ namespace Lex
                     SkipComment(in, i, current_line, current_col);
                     continue;
                 }
+
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
@@ -464,6 +472,7 @@ namespace Lex
                         current_col++;
                         continue;
                     }
+
                     if (token_idx >= 0 && token_idx < (int)sizeof(token) - 1) {
                         token[token_idx++] = ch;
                         current_col++;
@@ -474,6 +483,7 @@ namespace Lex
                     else {
                         throw ERROR_THROW_IN(121, current_line, token_start_col);
                     }
+
                     break;
             }
         }

@@ -8,11 +8,11 @@ namespace IT {
         if (size <= 0 || size > TI_MAXSIZE) {
             throw ERROR_THROW(108); // Ошибка: Недопустимый размер таблицы идентификаторов
         }
-        Entry* array_ind = new Entry[size];
+        Entry* array_idx = new Entry[size];
         IdTable itable;
         itable.size = 0;
         itable.maxsize = size;
-        itable.table = array_ind;
+        itable.table = array_idx;
         return itable;
     }
 
@@ -64,32 +64,32 @@ namespace IT {
         idtable.maxsize = 0;
     }
 
-    int FindInScopes(IdTable& idtable, const char id[ID_MAXSIZE], std::stack<int> scopeStack)
+    int FindInScopes(IdTable& idtable, const char id[ID_MAXSIZE], std::stack<int> scope_stack)
     {
-        while (!scopeStack.empty())
+        while (!scope_stack.empty())
         {
-            int idx = IsId(idtable, id, scopeStack.top());
+            int idx = IsId(idtable, id, scope_stack.top());
             if (idx != TI_NULLIDX)
             {
                 return idx;
             }
-            scopeStack.pop();
+            scope_stack.pop();
         }
         return TI_NULLIDX;
     }
 
-    int EnterScope(std::stack<int>& scopeStack, int& nextScopeId)
+    int EnterScope(std::stack<int>& scope_stack, int& next_scope_id)
     {
-        int newId = nextScopeId++;
-        scopeStack.push(newId);
+        int newId = next_scope_id++;
+        scope_stack.push(newId);
         return newId;
     }
 
-    void LeaveScope(std::stack<int>& scopeStack)
+    void LeaveScope(std::stack<int>& scope_stack)
     {
-        if (scopeStack.size() > 1)
+        if (scope_stack.size() > 1)
         {
-            scopeStack.pop();
+            scope_stack.pop();
         }
     }
 }

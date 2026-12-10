@@ -73,16 +73,16 @@ namespace IT               // таблица идентификаторов
     int FindInScopes(                     // поиск от текущей области вверх по стеку
         IdTable& idtable,                 // экземпл€р таблицы идентификаторов
         const char id[ID_MAXSIZE],        // идентификатор
-        std::stack<int> scopeStack        // стек активных областей (копи€ дл€ безопасного pop)
+        std::stack<int> scope_stack        // стек активных областей (копи€ дл€ безопасного pop)
     );
 
     int EnterScope(                       // вход в новую область видимости
-        std::stack<int>& scopeStack,      // стек активных областей
-        int& nextScopeId                  // счЄтчик идентификаторов областей
+        std::stack<int>& scope_stack,      // стек активных областей
+        int& next_scope_id                  // счЄтчик идентификаторов областей
     );
 
     void LeaveScope(                      // выход из текущей области видимости
-        std::stack<int>& scopeStack       // стек активных областей
+        std::stack<int>& scope_stack       // стек активных областей
     );
 };
 

@@ -1,5 +1,8 @@
-#include <iostream>
+﻿#include <iostream>
 #include <iomanip>
+#include <string>
+#include <vector>
+#include <exception>
 
 #include "Error.h"
 #include "Parm.h"
@@ -12,6 +15,101 @@
 #include "Mfst.h"
 #include "Semantic.h"
 #include "Polish.h"
+#include "CodeGen.h"
+#include "VM.h"
+
+namespace
+{
+    std::vector<std::pair<int, std::string>> CollectLexLines(const LT::LexTable& lt)
+    {
+        std::vector<std::pair<int, std::string>> lines;
+        for (int i = 0; i < lt.size; i++) {
+            int sn = lt.table[i].sn;
+            char ch = lt.table[i].lexema[0];
+            if (lines.empty() || lines.back().first != sn) {
+                lines.push_back({ sn, std::string(1, ch) });
+            }
+            else {
+                lines.back().second.push_back(ch);
+            }
+        }
+        return lines;
+    }
+
+    void PrintLtCompare(const std::vector<std::pair<int, std::string>>& before,
+        const std::vector<std::pair<int, std::string>>& after)
+    {
+        std::cout << "\nТаблица лексем (до и после ОПЗ):\n";
+        std::cout << std::left
+            << std::setw(8) << "Строка"
+            << std::setw(36) << "До ОПЗ"
+            << "После ОПЗ\n";
+
+        size_t count = (before.size() > after.size()) ? before.size() : after.size();
+        for (size_t i = 0; i < count; i++) {
+            int sn = (i < before.size()) ? before[i].first : after[i].first;
+            std::string s_before = (i < before.size()) ? before[i].second : "";
+            std::string s_after = (i < after.size()) ? after[i].second : "";
+
+            std::cout << std::left
+                << std::setw(8) << sn
+                << std::setw(36) << s_before
+                << s_after << "\n";
+        }
+    }
+
+    void PrintIdTable(const IT::IdTable& it)
+    {
+        std::cout << "\nТаблица идентификаторов:\n";
+        std::cout << std::left
+            << std::setw(6) << "№"
+            << std::setw(18) << "Имя"
+            << std::setw(10) << "Тип"
+            << std::setw(12) << "Вид"
+            << std::setw(8) << "Scope"
+            << std::setw(8) << "Лекс."
+            << "Значение\n";
+
+        for (int i = 0; i < it.size; i++) {
+            const IT::Entry& e = it.table[i];
+
+            const char* dtype = "untype";
+            if (e.iddatatype == IT::INT) dtype = e.is_array ? "int[]" : "int";
+            else if (e.iddatatype == IT::STR) dtype = e.is_array ? "str[]" : "str";
+
+            const char* idtype = "undef";
+            switch (e.idtype) {
+            case IT::V: idtype = "var";   break;
+            case IT::F: idtype = "func";  break;
+            case IT::P: idtype = "param"; break;
+            case IT::L: idtype = "lit";   break;
+            default:    break;
+            }
+
+            std::cout << std::left
+                << std::setw(6) << i
+                << std::setw(18) << e.id
+                << std::setw(10) << dtype
+                << std::setw(12) << idtype
+                << std::setw(8) << e.scopeId
+                << std::setw(8) << e.idxfirstLE;
+
+            if (e.is_array) {
+                int sz = (e.iddatatype == IT::INT) ? e.value.varr_int.size : e.value.varr_str.size;
+                std::cout << "size=" << sz;
+            }
+            else if (e.idtype == IT::L || e.idtype == IT::V) {
+                if (e.iddatatype == IT::INT) {
+                    std::cout << e.value.vint;
+                }
+                else if (e.iddatatype == IT::STR) {
+                    std::cout << "'" << e.value.vstr.str << "'";
+                }
+            }
+            std::cout << "\n";
+        }
+    }
+}
 
 int wmain(int argc, wchar_t* argv[])
 {
@@ -38,26 +136,63 @@ int wmain(int argc, wchar_t* argv[])
         in = In::getin(parm.in);
         Log::WriteIn(log, in);
 
+        std::cout << "Этапы трансляции FAA-2026:\n";
+
         Lex::Analyze(in, lex.lextable, lex.idtable);
-        std::cout << "����������� ������ ������� ��������!\n\n";
+        std::cout << "  [1/5] Лексический анализ выполнен.\n";
 
         GRB::Greibach grb = GRB::getGreibach();
-        MFST::Mfst mfst(lex, grb);
+        MFST::Mfst mfst(lex, grb, parm.show_mfst);
 
         if (mfst.start())
         {
             mfst.savededucation();
-            mfst.printrules();
-            std::cout << "\n�������������� ������ ������� ��������!" << std::endl;
+            if (parm.show_mfst) {
+                std::cout << "\nДерево разбора MFST:\n";
+                mfst.printrules();
+            }
+            std::cout << "  [2/5] Синтаксический анализ выполнен.\n";
 
             Semantic::Analyze(lex);
-            std::cout << "������������� ������ ������� ��������!" << std::endl;
+            std::cout << "  [3/5] Семантический анализ выполнен.\n";
+
+            std::vector<std::pair<int, std::string>> lt_before;
+            if (parm.show_lt) {
+                lt_before = CollectLexLines(lex.lextable);
+            }
 
             Polish::ProcessAll(lex);
-            std::cout << "���������� �������� �������� ������ ������� ���������!" << std::endl;
+            std::cout << "  [4/5] Построение обратной польской записи выполнено.\n";
 
             Log::WriteTables(log, lex.lextable);
-            Out::WriteInOut(out, lex.idtable);
+            Log::WriteIdTable(log, lex.idtable);
+            if (log.stream && log.stream->is_open()) {
+                *log.stream << "---- Дерево разбора MFST ------\n";
+                mfst.printrules(*log.stream);
+                *log.stream << "\n";
+            }
+
+            Bytecode::Program prog = CodeGen::Generate(lex);
+            std::wstring binPath = std::wstring(parm.out) + L".bin";
+            CodeGen::SaveToFile(binPath.c_str(), prog);
+            std::cout << "  [5/5] Генерация байт-кода выполнена.\n";
+
+            Out::WriteDisasm(out, prog);
+
+            if (parm.show_lt) {
+                PrintLtCompare(lt_before, CollectLexLines(lex.lextable));
+            }
+            if (parm.show_it) {
+                PrintIdTable(lex.idtable);
+            }
+            if (parm.show_dis) {
+                std::cout << "\nДизассемблированный листинг байт-кода:\n\n";
+                VM::Disassemble(prog, std::cout);
+            }
+
+            std::cout << "\nРезультат выполнения программы:\n\n";
+            VM::RunFile(binPath.c_str());
+            std::cout << "\nВыполнение программы завершено.\n";
         }
         else
         {
@@ -85,14 +220,25 @@ int wmain(int argc, wchar_t* argv[])
     }
     catch (Error::ERROR e)
     {
-        std::cout << "������ " << e.id << ": " << e.message << std::endl;
+        std::cout << "\nОшибка трансляции [" << e.id << "]: " << e.message << "\n";
         if (e.inext.line != -1)
         {
-            std::cout << "������: " << e.inext.line << ", �������: " << e.inext.col << std::endl;
+            std::cout << "  Строка: " << e.inext.line << ", позиция: " << e.inext.col << "\n";
         }
 
         Log::WriteError(log, e);
         Out::WriteError(out, e);
+
+        LT::Delete(lex.lextable);
+        IT::Delete(lex.idtable);
+        delete[] in.text;
+        in.text = nullptr;
+        Log::Close(log);
+        Out::Close(out);
+    }
+    catch (const std::exception& ex)
+    {
+        std::cout << "\nСистемное исключение: " << ex.what() << "\n";
 
         LT::Delete(lex.lextable);
         IT::Delete(lex.idtable);

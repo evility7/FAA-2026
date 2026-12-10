@@ -1,16 +1,16 @@
-#include "Semantic.h"
+п»ї#include "Semantic.h"
 #include <cstring>
 
 namespace Semantic
 {
-    void RegisterBuiltins(SemanticContext& ctx) { // сделать отдельную ошибку на совпадение имени с именем библиотечной функции
-        auto addBuiltin = [&](const char* name, IT::IDDATATYPE retType, std::vector<IT::IDDATATYPE> params) {
+    void RegisterBuiltins(SemanticContext& ctx) {
+        auto add_builtin = [&](const char* name, IT::IDDATATYPE ret_type, std::vector<IT::IDDATATYPE> params) {
             int idx = IT::IsId(ctx.lex->idtable, name, 0);
             if (idx == TI_NULLIDX) {
                 IT::Entry entry;
                 std::memset(&entry, 0, sizeof(entry));
                 strncpy_s(entry.id, name, ID_MAXSIZE - 1);
-                entry.iddatatype = retType;
+                entry.iddatatype = ret_type;
                 entry.idtype = IT::F;
                 entry.scopeId = 0;
                 entry.idxfirstLE = -1;
@@ -18,86 +18,86 @@ namespace Semantic
                 idx = ctx.lex->idtable.size - 1;
             }
             else {
-                ctx.lex->idtable.table[idx].iddatatype = retType;
+                ctx.lex->idtable.table[idx].iddatatype = ret_type;
                 ctx.lex->idtable.table[idx].idtype = IT::F;
                 ctx.lex->idtable.table[idx].scopeId = 0;
             }
 
             FuncSignature sig;
-            sig.returnType = { retType, false };
+            sig.return_type = { ret_type, false };
             for (IT::IDDATATYPE p : params) {
-                sig.paramTypes.push_back({ p, false });
+                sig.param_types.push_back({ p, false });
             }
             ctx.signatures[idx] = sig;
             };
 
-        addBuiltin("copy", IT::STR, { IT::STR });
-        addBuiltin("to_int", IT::INT, { IT::STR });
-        addBuiltin("to_str", IT::STR, { IT::INT });
-        addBuiltin("pow", IT::INT, { IT::INT, IT::INT });
+        add_builtin("copy", IT::STR, { IT::STR });
+        add_builtin("to_int", IT::INT, { IT::STR });
+        add_builtin("to_str", IT::STR, { IT::INT });
+        add_builtin("pow", IT::INT, { IT::INT, IT::INT });
     }
 
     int DeclareIdentifier(
         SemanticContext& ctx,
-        int leIdx,
-        int currentScope) {
-        LT::Entry& le = ctx.lex->lextable.table[leIdx];
-        int targetIdx = le.idxTI;
-        IT::Entry& entry = ctx.lex->idtable.table[targetIdx];
+        int lex_row_idx,
+        int current_scope) {
+        LT::Entry& entry_lex = ctx.lex->lextable.table[lex_row_idx];
+        int target_idx = entry_lex.idxTI;
+        IT::Entry& entry_it = ctx.lex->idtable.table[target_idx];
 
-        if (std::strcmp(entry.id, "copy") == 0 ||
-            std::strcmp(entry.id, "to_int") == 0 ||
-            std::strcmp(entry.id, "to_str") == 0 ||
-            std::strcmp(entry.id, "pow") == 0) {
-            throw ERROR_THROW_IN(321, le.sn, 0);
+        if (std::strcmp(entry_it.id, "copy") == 0 ||
+            std::strcmp(entry_it.id, "to_int") == 0 ||
+            std::strcmp(entry_it.id, "to_str") == 0 ||
+            std::strcmp(entry_it.id, "pow") == 0) {
+            throw ERROR_THROW_IN(321, entry_lex.sn, 0);
         }
 
-        int existing = IT::IsId(ctx.lex->idtable, entry.id, currentScope);
-        if (existing != TI_NULLIDX && existing != targetIdx && ctx.lex->idtable.table[existing].idtype != IT::UNDEF) {
-            throw ERROR_THROW_IN(300, le.sn, 0);
+        int existing = IT::IsId(ctx.lex->idtable, entry_it.id, current_scope);
+        if (existing != TI_NULLIDX && existing != target_idx && ctx.lex->idtable.table[existing].idtype != IT::UNDEF) {
+            throw ERROR_THROW_IN(300, entry_lex.sn, 0);
         }
 
-        entry.scopeId = currentScope;
-        entry.idxfirstLE = leIdx;
+        entry_it.scopeId = current_scope;
+        entry_it.idxfirstLE = lex_row_idx;
 
-        return targetIdx;
+        return target_idx;
     }
 
-    int ResolveVariableOrFunc(SemanticContext& ctx, int leIdx) {
-        LT::Entry& le = ctx.lex->lextable.table[leIdx];
-        const char* name = ctx.lex->idtable.table[le.idxTI].id;
-        int foundIdx = IT::FindInScopes(ctx.lex->idtable, name, ctx.scopeStack);
+    int ResolveVariableOrFunc(SemanticContext& ctx, int lex_row_idx) {
+        LT::Entry& entry_lex = ctx.lex->lextable.table[lex_row_idx];
+        const char* name = ctx.lex->idtable.table[entry_lex.idxTI].id;
+        int found_idx = IT::FindInScopes(ctx.lex->idtable, name, ctx.scope_stack);
 
-        if (foundIdx == TI_NULLIDX || ctx.lex->idtable.table[foundIdx].idtype == IT::UNDEF) {
-            throw ERROR_THROW_IN(301, le.sn, 0);
+        if (found_idx == TI_NULLIDX || ctx.lex->idtable.table[found_idx].idtype == IT::UNDEF) {
+            throw ERROR_THROW_IN(301, entry_lex.sn, 0);
         }
-        le.idxTI = foundIdx;
-        return foundIdx;
+        entry_lex.idxTI = found_idx;
+        return found_idx;
     }
 
     void CheckCondition(SemanticContext& ctx, int& pos, int line) {
         ExprType left = EvaluateExpression(ctx, pos);
-        char cmpOp = ctx.lex->lextable.table[pos].op;
+        char cmp_op = ctx.lex->lextable.table[pos].op;
         pos++; // 'c'
         ExprType right = EvaluateExpression(ctx, pos);
 
         if (left != right) throw ERROR_THROW_IN(305, line, 0);
-        if (left.isArray) throw ERROR_THROW_IN(313, line, 0);
+        if (left.is_array) throw ERROR_THROW_IN(313, line, 0);
 
-        if (left.dataType == IT::STR && cmpOp != '=' && cmpOp != '!') {
+        if (left.data_type == IT::STR && cmp_op != '=' && cmp_op != '!') {
             throw ERROR_THROW_IN(303, line, 0);
         }
     }
 
     ExprType EvaluateFunctionCall(SemanticContext& ctx, int funcItIdx, int& pos, int line) {
-        IT::Entry& entry = ctx.lex->idtable.table[funcItIdx];
-        if (entry.idtype != IT::F) throw ERROR_THROW_IN(306, line, 0);
+        IT::Entry& entry_it = ctx.lex->idtable.table[funcItIdx];
+        if (entry_it.idtype != IT::F) throw ERROR_THROW_IN(306, line, 0);
         pos++; // '('
 
-        std::vector<ExprType> argTypes;
+        std::vector<ExprType> arg_types;
         if (ctx.lex->lextable.table[pos].lexema[0] != LEX_RIGHTTHESIS) {
             while (true) {
-                argTypes.push_back(EvaluateExpression(ctx, pos));
+                arg_types.push_back(EvaluateExpression(ctx, pos));
                 if (ctx.lex->lextable.table[pos].lexema[0] == LEX_COMMA) pos++;
                 else break;
             }
@@ -105,142 +105,140 @@ namespace Semantic
         pos++; // ')'
 
         const auto& sig = ctx.signatures.at(funcItIdx);
-        if (argTypes.size() != sig.paramTypes.size()) {
+        if (arg_types.size() != sig.param_types.size()) {
             throw ERROR_THROW_IN(308, line, 0);
         }
-        for (size_t k = 0; k < argTypes.size(); k++) {
-            if (argTypes[k] != sig.paramTypes[k]) {
+        for (size_t k = 0; k < arg_types.size(); k++) {
+            if (arg_types[k] != sig.param_types[k]) {
                 throw ERROR_THROW_IN(309, line, 0);
             }
         }
-        return sig.returnType;
+        return sig.return_type;
     }
 
     ExprType EvaluateArrayAccess(SemanticContext& ctx, int arrItIdx, int& pos, int line) {
-        IT::Entry& entry = ctx.lex->idtable.table[arrItIdx];
-        if (!entry.is_array) throw ERROR_THROW_IN(313, line, 0);
+        IT::Entry& entry_it = ctx.lex->idtable.table[arrItIdx];
+        if (!entry_it.is_array) throw ERROR_THROW_IN(313, line, 0);
         pos++; // '['
 
-        // Проверка положительного/нулевого константного индекса вида arr[5]
         if (ctx.lex->lextable.table[pos].lexema[0] == LEX_LITERAL &&
             ctx.lex->lextable.table[pos + 1].lexema[0] == LEX_RIGHTBRACKET) {
-            int litIdx = ctx.lex->lextable.table[pos].idxTI;
-            if (ctx.lex->idtable.table[litIdx].iddatatype == IT::INT) {
-                int indexVal = ctx.lex->idtable.table[litIdx].value.vint;
-                int maxArr = (entry.iddatatype == IT::INT) ? entry.value.varr_int.size : entry.value.varr_str.size;
-                if (indexVal < 0 || (maxArr > 0 && indexVal >= maxArr)) {
+            int lit_idx = ctx.lex->lextable.table[pos].idxTI;
+            if (ctx.lex->idtable.table[lit_idx].iddatatype == IT::INT) {
+                int index_val = ctx.lex->idtable.table[lit_idx].value.vint;
+                int max_arr = (entry_it.iddatatype == IT::INT) ? entry_it.value.varr_int.size : entry_it.value.varr_str.size;
+                if (index_val < 0 || (max_arr > 0 && index_val >= max_arr)) {
                     throw ERROR_THROW_IN(315, line, 0);
                 }
             }
         }
 
-        // Проверка отрицательного константного индекса вида arr[-1]
         if (ctx.lex->lextable.table[pos].lexema[0] == LEX_MINUS &&
             ctx.lex->lextable.table[pos + 1].lexema[0] == LEX_LITERAL &&
             ctx.lex->lextable.table[pos + 2].lexema[0] == LEX_RIGHTBRACKET) {
-            int litIdx = ctx.lex->lextable.table[pos + 1].idxTI;
-            if (ctx.lex->idtable.table[litIdx].iddatatype == IT::INT &&
-                ctx.lex->idtable.table[litIdx].value.vint > 0) {
+            int lit_idx = ctx.lex->lextable.table[pos + 1].idxTI;
+            if (ctx.lex->idtable.table[lit_idx].iddatatype == IT::INT &&
+                ctx.lex->idtable.table[lit_idx].value.vint > 0) {
                 throw ERROR_THROW_IN(315, line, 0);
             }
         }
 
-        ExprType idxType = EvaluateExpression(ctx, pos);
-        if (idxType.dataType != IT::INT || idxType.isArray) {
+        ExprType idx_type = EvaluateExpression(ctx, pos);
+        if (idx_type.data_type != IT::INT || idx_type.is_array) {
             throw ERROR_THROW_IN(314, line, 0);
         }
         pos++; // ']'
-        return { entry.iddatatype, false };
+        return { entry_it.iddatatype, false };
     }
 
     ExprType EvaluateExpression(SemanticContext& ctx, int& pos) {
-        ExprType leftType;
+        ExprType left_type;
         int line = ctx.lex->lextable.table[pos].sn;
-        char tok = ctx.lex->lextable.table[pos].lexema[0];
+        char token = ctx.lex->lextable.table[pos].lexema[0];
 
-        if (tok == LEX_IF) {
+        if (token == LEX_IF) {
             pos += 2; // 'u', '('
             CheckCondition(ctx, pos, line);
             pos += 2; // ')', 'h'
-            ExprType thenType = EvaluateExpression(ctx, pos);
+            ExprType then_type = EvaluateExpression(ctx, pos);
             pos++; // 'e'
-            ExprType elseType = EvaluateExpression(ctx, pos);
-            if (thenType != elseType) throw ERROR_THROW_IN(304, line, 0);
-            leftType = thenType;
+            ExprType else_type = EvaluateExpression(ctx, pos);
+            if (then_type != else_type) throw ERROR_THROW_IN(304, line, 0);
+            left_type = then_type;
         }
-        else if (tok == LEX_MINUS) {
+        else if (token == LEX_MINUS) {
             pos++;
-            ExprType opType = EvaluateExpression(ctx, pos);
-            if (opType.isArray) throw ERROR_THROW_IN(313, line, 0);
-            if (opType.dataType != IT::INT) throw ERROR_THROW_IN(303, line, 0);
+            ExprType op_type = EvaluateExpression(ctx, pos);
+            if (op_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+            if (op_type.data_type != IT::INT) throw ERROR_THROW_IN(303, line, 0);
             return { IT::INT, false };
         }
-        else if (tok == LEX_LEFTHESIS) {
+        else if (token == LEX_LEFTHESIS) {
             pos++;
-            leftType = EvaluateExpression(ctx, pos);
+            left_type = EvaluateExpression(ctx, pos);
             pos++; // ')'
         }
-        else if (tok == LEX_LITERAL) {
+        else if (token == LEX_LITERAL) {
             int itIdx = ctx.lex->lextable.table[pos].idxTI;
-            leftType = { ctx.lex->idtable.table[itIdx].iddatatype, false };
+            left_type = { ctx.lex->idtable.table[itIdx].iddatatype, false };
             pos++;
         }
-        else if (tok == LEX_ID) {
-            int foundIdx = ResolveVariableOrFunc(ctx, pos);
-            IT::Entry& entry = ctx.lex->idtable.table[foundIdx];
+        else if (token == LEX_ID) {
+            int found_idx = ResolveVariableOrFunc(ctx, pos);
+            IT::Entry& entry_it = ctx.lex->idtable.table[found_idx];
             pos++;
 
             if (pos < ctx.lex->lextable.size && ctx.lex->lextable.table[pos].lexema[0] == LEX_LEFTHESIS) {
-                leftType = EvaluateFunctionCall(ctx, foundIdx, pos, line);
+                left_type = EvaluateFunctionCall(ctx, found_idx, pos, line);
             }
             else if (pos < ctx.lex->lextable.size && ctx.lex->lextable.table[pos].lexema[0] == LEX_LEFTBRACKET) {
-                leftType = EvaluateArrayAccess(ctx, foundIdx, pos, line);
+                left_type = EvaluateArrayAccess(ctx, found_idx, pos, line);
             }
             else {
-                if (entry.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
-                leftType = { entry.iddatatype, entry.is_array };
+                if (entry_it.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
+                left_type = { entry_it.iddatatype, entry_it.is_array };
             }
         }
 
         while (pos < ctx.lex->lextable.size) {
-            char nextTok = ctx.lex->lextable.table[pos].lexema[0];
-            if (nextTok != LEX_PLUS && nextTok != LEX_MINUS) break;
+            char next_token = ctx.lex->lextable.table[pos].lexema[0];
+            if (next_token != LEX_PLUS && next_token != LEX_MINUS) break;
 
             char op = ctx.lex->lextable.table[pos].op;
-            int opLine = ctx.lex->lextable.table[pos].sn;
+            int op_line = ctx.lex->lextable.table[pos].sn;
             pos++;
 
-            if (leftType.isArray) throw ERROR_THROW_IN(313, opLine, 0);
-            if (leftType.dataType == IT::STR) throw ERROR_THROW_IN(303, opLine, 0);
+            if (left_type.is_array) throw ERROR_THROW_IN(313, op_line, 0);
+            if (left_type.data_type == IT::STR) throw ERROR_THROW_IN(303, op_line, 0);
 
             if ((op == '/' || op == '%') && ctx.lex->lextable.table[pos].lexema[0] == LEX_LITERAL) {
-                int litIdx = ctx.lex->lextable.table[pos].idxTI;
-                if (ctx.lex->idtable.table[litIdx].iddatatype == IT::INT && ctx.lex->idtable.table[litIdx].value.vint == 0) {
-                    throw ERROR_THROW_IN((op == '/') ? 316 : 317, opLine, 0);
+                int lit_idx = ctx.lex->lextable.table[pos].idxTI;
+                if (ctx.lex->idtable.table[lit_idx].iddatatype == IT::INT && ctx.lex->idtable.table[lit_idx].value.vint == 0) {
+                    throw ERROR_THROW_IN((op == '/') ? 316 : 317, op_line, 0);
                 }
             }
 
-            ExprType rightType = EvaluateExpression(ctx, pos);
-            if (rightType.isArray) throw ERROR_THROW_IN(313, opLine, 0);
-            if (leftType != rightType) throw ERROR_THROW_IN(304, opLine, 0);
+            ExprType right_type = EvaluateExpression(ctx, pos);
+            if (right_type.is_array) throw ERROR_THROW_IN(313, op_line, 0);
+            if (left_type != right_type) throw ERROR_THROW_IN(304, op_line, 0);
         }
 
-        return leftType;
+        return left_type;
     }
 
     void HandleFunction(SemanticContext& ctx, int& i, int line) {
-        int funcItIdx = DeclareIdentifier(ctx, i + 2, 0);
-        IT::IDDATATYPE retBaseType = ctx.lex->idtable.table[funcItIdx].iddatatype;
+        int func_it_idx = DeclareIdentifier(ctx, i + 2, 0);
+        IT::IDDATATYPE ret_base_type = ctx.lex->idtable.table[func_it_idx].iddatatype;
         i += 4; // 'f', 't', 'i', '('
 
-        ctx.insideFunction = true;
-        ctx.currentFuncReturnType = { retBaseType, false };
-        ctx.currentFuncHasReturn = false;
-        ctx.currentFuncLine = line;
-        int funcScope = IT::EnterScope(ctx.scopeStack, ctx.nextScopeId);
+        ctx.inside_function = true;
+        ctx.current_func_return_type = { ret_base_type, false };
+        ctx.current_func_has_return = false;
+        ctx.current_func_line = line;
+        int func_scope = IT::EnterScope(ctx.scope_stack, ctx.next_scope_id);
 
         FuncSignature sig;
-        sig.returnType = ctx.currentFuncReturnType;
+        sig.return_type = ctx.current_func_return_type;
 
         while (ctx.lex->lextable.table[i].lexema[0] != LEX_RIGHTTHESIS) {
             if (ctx.lex->lextable.table[i].lexema[0] == LEX_INT) {
@@ -248,55 +246,55 @@ namespace Semantic
                 if (ctx.lex->lextable.table[i].lexema[0] == LEX_LEFTBRACKET) {
                     i += 2; // '[', ']'
                 }
-                int paramItIdx = DeclareIdentifier(ctx, i, funcScope);
-                const IT::Entry& paramEntry = ctx.lex->idtable.table[paramItIdx];
-                sig.paramTypes.push_back({ paramEntry.iddatatype, paramEntry.is_array });
+                int param_it_idx = DeclareIdentifier(ctx, i, func_scope);
+                const IT::Entry& param_entry_it = ctx.lex->idtable.table[param_it_idx];
+                sig.param_types.push_back({ param_entry_it.iddatatype, param_entry_it.is_array });
                 i++; // 'i'
             }
             else {
                 i++; // ','
             }
         }
-        ctx.signatures[funcItIdx] = sig;
-        i += 2; // ')' и ':'
+        ctx.signatures[func_it_idx] = sig;
+        i += 2; // ')' ':'
     }
     void HandleSet(SemanticContext& ctx, int& i, int line) {
         i++; // 's'
         if (ctx.lex->lextable.table[i].lexema[0] == LEX_INT) {
             i++; // 't'
             if (ctx.lex->lextable.table[i].lexema[0] == LEX_LEFTBRACKET) {
-                DeclareIdentifier(ctx, i + 3, ctx.scopeStack.top());
+                DeclareIdentifier(ctx, i + 3, ctx.scope_stack.top());
                 i += 5; // '[', 'l', ']', 'i', ';'
             }
             else if (ctx.lex->lextable.table[i + 1].lexema[0] == LEX_ASSIGN) {
-                int varItIdx = DeclareIdentifier(ctx, i, ctx.scopeStack.top());
-                IT::IDDATATYPE varType = ctx.lex->idtable.table[varItIdx].iddatatype;
+                int var_it_idx = DeclareIdentifier(ctx, i, ctx.scope_stack.top());
+                IT::IDDATATYPE var_type = ctx.lex->idtable.table[var_it_idx].iddatatype;
                 i += 2; // 'i', '='
-                ExprType exprType = EvaluateExpression(ctx, i);
-                if (exprType.isArray) throw ERROR_THROW_IN(313, line, 0);
-                if (varType != exprType.dataType) throw ERROR_THROW_IN(302, line, 0);
+                ExprType expr_type = EvaluateExpression(ctx, i);
+                if (expr_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+                if (var_type != expr_type.data_type) throw ERROR_THROW_IN(302, line, 0);
                 i++; // ';'
             }
             else {
-                DeclareIdentifier(ctx, i, ctx.scopeStack.top());
+                DeclareIdentifier(ctx, i, ctx.scope_stack.top());
                 i += 2; // 'i', ';'
             }
         }
         else {
-            int foundIdx = ResolveVariableOrFunc(ctx, i);
-            IT::Entry& entry = ctx.lex->idtable.table[foundIdx];
-            if (entry.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
+            int found_idx = ResolveVariableOrFunc(ctx, i);
+            IT::Entry& entry_it = ctx.lex->idtable.table[found_idx];
+            if (entry_it.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
             i++; // 'i'
             if (ctx.lex->lextable.table[i].lexema[0] == LEX_LEFTBRACKET) {
-                EvaluateArrayAccess(ctx, foundIdx, i, line);
+                EvaluateArrayAccess(ctx, found_idx, i, line);
             }
-            else if (entry.is_array) {
+            else if (entry_it.is_array) {
                 throw ERROR_THROW_IN(313, line, 0);
             }
             i++; // '='
-            ExprType exprType = EvaluateExpression(ctx, i);
-            if (exprType.isArray) throw ERROR_THROW_IN(313, line, 0);
-            if (entry.iddatatype != exprType.dataType) throw ERROR_THROW_IN(302, line, 0);
+            ExprType expr_type = EvaluateExpression(ctx, i);
+            if (expr_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+            if (entry_it.iddatatype != expr_type.data_type) throw ERROR_THROW_IN(302, line, 0);
             i++; // ';'
         }
     }
@@ -305,52 +303,52 @@ namespace Semantic
         i += 2; // 'w'/'u', '('
         CheckCondition(ctx, i, line);
         i += 2; // ')', ':'
-        IT::EnterScope(ctx.scopeStack, ctx.nextScopeId);
+        IT::EnterScope(ctx.scope_stack, ctx.next_scope_id);
     }
     void HandleInlineAction(SemanticContext& ctx, int& i, int line) {
-        char actTok = ctx.lex->lextable.table[i].lexema[0];
-        if (actTok == LEX_SET) {
+        char act_tok = ctx.lex->lextable.table[i].lexema[0];
+        if (act_tok == LEX_SET) {
             i++; // 's'
-            int foundIdx = ResolveVariableOrFunc(ctx, i);
-            IT::Entry& entry = ctx.lex->idtable.table[foundIdx];
-            if (entry.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
+            int found_idx = ResolveVariableOrFunc(ctx, i);
+            IT::Entry& entry_it = ctx.lex->idtable.table[found_idx];
+            if (entry_it.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
             i++; // 'i'
             if (ctx.lex->lextable.table[i].lexema[0] == LEX_LEFTBRACKET) {
-                EvaluateArrayAccess(ctx, foundIdx, i, line);
+                EvaluateArrayAccess(ctx, found_idx, i, line);
             }
-            else if (entry.is_array) {
+            else if (entry_it.is_array) {
                 throw ERROR_THROW_IN(313, line, 0);
             }
             i++; // '='
-            ExprType exprType = EvaluateExpression(ctx, i);
-            if (exprType.isArray) throw ERROR_THROW_IN(313, line, 0);
-            if (entry.iddatatype != exprType.dataType) throw ERROR_THROW_IN(302, line, 0);
+            ExprType expr_type = EvaluateExpression(ctx, i);
+            if (expr_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+            if (entry_it.iddatatype != expr_type.data_type) throw ERROR_THROW_IN(302, line, 0);
         }
-        else if (actTok == LEX_PRINT) {
+        else if (act_tok == LEX_PRINT) {
             i++; // 'p'
-            ExprType exprType = EvaluateExpression(ctx, i);
-            if (exprType.isArray) throw ERROR_THROW_IN(313, line, 0);
-            if (exprType.dataType != IT::STR) throw ERROR_THROW_IN(320, line, 0);
+            ExprType expr_type = EvaluateExpression(ctx, i);
+            if (expr_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+            if (expr_type.data_type != IT::STR) throw ERROR_THROW_IN(320, line, 0);
         }
-        else if (actTok == LEX_INPUT) {
+        else if (act_tok == LEX_INPUT) {
             i++; // 'q'
-            int foundIdx = ResolveVariableOrFunc(ctx, i);
-            IT::Entry& entry = ctx.lex->idtable.table[foundIdx];
-            if (entry.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
-            if (entry.is_array) throw ERROR_THROW_IN(313, line, 0);
-            if (entry.iddatatype != IT::STR) throw ERROR_THROW_IN(318, line, 0);
+            int found_idx = ResolveVariableOrFunc(ctx, i);
+            IT::Entry& entry_it = ctx.lex->idtable.table[found_idx];
+            if (entry_it.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
+            if (entry_it.is_array) throw ERROR_THROW_IN(313, line, 0);
+            if (entry_it.iddatatype != IT::STR) throw ERROR_THROW_IN(318, line, 0);
             i++; // 'i'
         }
-        else if (actTok == LEX_RETURN) {
-            if (!ctx.insideFunction) throw ERROR_THROW_IN(311, line, 0);
+        else if (act_tok == LEX_RETURN) {
+            if (!ctx.inside_function) throw ERROR_THROW_IN(311, line, 0);
             i++; // 'r'
-            ExprType retExprType = EvaluateExpression(ctx, i);
-            if (retExprType != ctx.currentFuncReturnType) {
+            ExprType ret_expr_type = EvaluateExpression(ctx, i);
+            if (ret_expr_type != ctx.current_func_return_type) {
                 throw ERROR_THROW_IN(310, line, 0);
             }
-            ctx.currentFuncHasReturn = true;
+            ctx.current_func_has_return = true;
         }
-        else if (actTok == LEX_ID) {
+        else if (act_tok == LEX_ID) {
             EvaluateExpression(ctx, i);
         }
     }
@@ -365,51 +363,51 @@ namespace Semantic
     }
     void HandleInput(SemanticContext& ctx, int& i, int line) {
         i++; // 'q'
-        int foundIdx = ResolveVariableOrFunc(ctx, i);
-        IT::Entry& entry = ctx.lex->idtable.table[foundIdx];
-        if (entry.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
-        if (entry.is_array) throw ERROR_THROW_IN(313, line, 0);
-        if (entry.iddatatype != IT::STR) throw ERROR_THROW_IN(318, line, 0);
+        int found_idx = ResolveVariableOrFunc(ctx, i);
+        IT::Entry& entry_it = ctx.lex->idtable.table[found_idx];
+        if (entry_it.idtype == IT::F) throw ERROR_THROW_IN(307, line, 0);
+        if (entry_it.is_array) throw ERROR_THROW_IN(313, line, 0);
+        if (entry_it.iddatatype != IT::STR) throw ERROR_THROW_IN(318, line, 0);
         i += 2; // 'i', ';'
     }
     void HandleReturn(SemanticContext& ctx, int& i, int line) {
-        if (!ctx.insideFunction) throw ERROR_THROW_IN(311, line, 0);
+        if (!ctx.inside_function) throw ERROR_THROW_IN(311, line, 0);
         i++; // 'r'
-        ExprType retExprType = EvaluateExpression(ctx, i);
-        if (retExprType != ctx.currentFuncReturnType) {
+        ExprType ret_expr_type = EvaluateExpression(ctx, i);
+        if (ret_expr_type != ctx.current_func_return_type) {
             throw ERROR_THROW_IN(310, line, 0);
         }
-        ctx.currentFuncHasReturn = true;
+        ctx.current_func_has_return = true;
         i++; // ';'
     }
     void HandlePrint(SemanticContext& ctx, int& i, int line) {
         i++; // 'p'
-        ExprType exprType = EvaluateExpression(ctx, i);
-        if (exprType.isArray) throw ERROR_THROW_IN(313, line, 0);
-        if (exprType.dataType != IT::STR) throw ERROR_THROW_IN(320, line, 0);
+        ExprType expr_type = EvaluateExpression(ctx, i);
+        if (expr_type.is_array) throw ERROR_THROW_IN(313, line, 0);
+        if (expr_type.data_type != IT::STR) throw ERROR_THROW_IN(320, line, 0);
         i++; // ';'
     }
     void Analyze(Lex::Lex& lex) {
         SemanticContext ctx;
         ctx.lex = &lex;
-        ctx.scopeStack.push(0);
+        ctx.scope_stack.push(0);
         RegisterBuiltins(ctx);
         int i = 0;
         while (i < lex.lextable.size) {
-            char tok = lex.lextable.table[i].lexema[0];
+            char token = lex.lextable.table[i].lexema[0];
             int line = lex.lextable.table[i].sn;
-            switch (tok) {
+            switch (token) {
             case LEX_FUN:
                 HandleFunction(ctx, i, line);
                 break;
             case LEX_START:
-                ctx.insideFunction = false;
-                ctx.currentFuncReturnType = { IT::UNTYPE, false };
-                IT::EnterScope(ctx.scopeStack, ctx.nextScopeId);
+                ctx.inside_function = false;
+                ctx.current_func_return_type = { IT::UNTYPE, false };
+                IT::EnterScope(ctx.scope_stack, ctx.next_scope_id);
                 i += 2;
                 break;
             case LEX_END:
-                IT::LeaveScope(ctx.scopeStack);
+                IT::LeaveScope(ctx.scope_stack);
                 i += 2;
                 break;
             case LEX_SET:
@@ -435,18 +433,18 @@ namespace Semantic
                 break;
             }
             case LEX_ELSE:
-                IT::LeaveScope(ctx.scopeStack);
-                IT::EnterScope(ctx.scopeStack, ctx.nextScopeId);
+                IT::LeaveScope(ctx.scope_stack);
+                IT::EnterScope(ctx.scope_stack, ctx.next_scope_id);
                 i += 2;
                 break;
             case LEX_BLOCK_END:
-                IT::LeaveScope(ctx.scopeStack);
-                if (ctx.scopeStack.size() == 1 && ctx.insideFunction) {
-                    if (!ctx.currentFuncHasReturn) {
-                        throw ERROR_THROW_IN(319, ctx.currentFuncLine, 0);
+                IT::LeaveScope(ctx.scope_stack);
+                if (ctx.scope_stack.size() == 1 && ctx.inside_function) {
+                    if (!ctx.current_func_has_return) {
+                        throw ERROR_THROW_IN(319, ctx.current_func_line, 0);
                     }
-                    ctx.insideFunction = false;
-                    ctx.currentFuncReturnType = { IT::UNTYPE, false };
+                    ctx.inside_function = false;
+                    ctx.current_func_return_type = { IT::UNTYPE, false };
                 }
                 i += 2;
                 break;

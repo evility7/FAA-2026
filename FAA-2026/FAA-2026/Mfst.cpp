@@ -45,11 +45,14 @@ namespace MFST
         lenta_position = 0;
         nrule = -1;
         nrulechain = -1;
+        trace_on = false;
     }
 
-    Mfst::Mfst(Lex::Lex plex, GRB::Greibach pgrebach) {
+    Mfst::Mfst(Lex::Lex plex, GRB::Greibach pgrebach, bool ptrace_on) {
         grebach = pgrebach;
         lex = plex;
+        trace_on = ptrace_on;
+        FST_TRACE_n = -1;
 
         size_t alloc_size = (size_t)lex.lextable.size + 1;
         lenta_size = (short)alloc_size;
@@ -239,8 +242,8 @@ namespace MFST
     }
 
     void Mfst::printdiagnosis() {
+        if (!trace_on) return;
         char buf[MFST_DIAGN_MAXSIZE];
-        std::cout << std::string(80, '-') << '\n';
 
         for (short i = 0; i < MFST_DIAGN_NUMBER; i++) {
             getDiagnosis(i, buf);
@@ -264,11 +267,12 @@ namespace MFST
         case LENTA_END:
             MFST_TRACE4("------>LENTA_END")
                 if (st.empty()) {
-                    int total_lines = (lex.lextable.size > 0) ? lex.lextable.table[lex.lextable.size - 1].sn : 0;
-                    std::cout << std::string(80, '-') << '\n';
-                    std::cout << std::setw(4) << std::left << 0 << ": "
-                        << "всего строк " << total_lines << ", "
-                        << "синтаксический анализ выполнен без ошибок" << std::endl;
+                    if (trace_on) {
+                        int total_lines = (lex.lextable.size > 0) ? lex.lextable.table[lex.lextable.size - 1].sn : 0;
+                        std::cout << std::setw(4) << std::left << 0 << ": "
+                            << "всего строк " << total_lines << ", "
+                            << "синтаксический анализ выполнен без ошибок" << std::endl;
+                    }
                     result = true;
                 }
                 else {
@@ -279,17 +283,21 @@ namespace MFST
         case NS_NORULE:
         case NS_NORULECHAIN:
             MFST_TRACE4("------>NS_NORULE")
-            printdiagnosis();
+                printdiagnosis();
             break;
 
         case NS_ERROR:
             MFST_TRACE4("------>NS_ERROR")
-                std::cout << "Ошибка в грамматике (неизвестный нетерминал)" << std::endl;
+                if (trace_on) {
+                    std::cout << "Ошибка в грамматике (неизвестный нетерминал)" << std::endl;
+                }
             break;
 
         case SURPRISE:
             MFST_TRACE4("------>SURPRISE")
-                std::cout << "Неожиданный код возврата из step" << std::endl;
+                if (trace_on) {
+                    std::cout << "Неожиданный код возврата из step" << std::endl;
+                }
             break;
 
         default:
@@ -298,6 +306,7 @@ namespace MFST
 
         return result;
     }
+
 
     bool Mfst::savededucation() {
         delete[] deducation.nrules;
@@ -331,4 +340,19 @@ namespace MFST
             MFST_TRACE7
         }
     }
+
+    void Mfst::printrules(std::ostream& out) {
+        MfstState state;
+        GRB::Rule rule;
+        char local_rbuf[205];
+
+        for (unsigned short k = 0; k < storestate.size(); k++) {
+            state = storestate.c[k];
+            rule = grebach.getRule(state.nrule);
+            out << std::setw(4) << std::left << state.lenta_position << ": "
+                << std::setw(20) << std::left << rule.getCRule(local_rbuf, state.nrulechain)
+                << "\n";
+        }
+    }
+
 }

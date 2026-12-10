@@ -9,11 +9,11 @@
 namespace Semantic
 {
     struct ExprType {
-        IT::IDDATATYPE dataType = IT::UNTYPE;
-        bool isArray = false;
+        IT::IDDATATYPE data_type = IT::UNTYPE;
+        bool is_array = false;
 
         bool operator==(const ExprType& other) const {
-            return dataType == other.dataType && isArray == other.isArray;
+            return data_type == other.data_type && is_array == other.is_array;
         }
         bool operator!=(const ExprType& other) const {
             return !(*this == other);
@@ -21,33 +21,30 @@ namespace Semantic
     };
 
     struct FuncSignature {
-        ExprType returnType;
-        std::vector<ExprType> paramTypes;
+        ExprType return_type;
+        std::vector<ExprType> param_types;
     };
 
     struct SemanticContext {
         Lex::Lex* lex = nullptr;
-        std::stack<int> scopeStack;
-        int nextScopeId = 1;
+        std::stack<int> scope_stack;
+        int next_scope_id = 1;
         std::map<int, FuncSignature> signatures;
 
-        bool insideFunction = false;
-        ExprType currentFuncReturnType;
-        bool currentFuncHasReturn = false;
-        int currentFuncLine = 0;
+        bool inside_function = false;
+        ExprType current_func_return_type;
+        bool current_func_has_return = false;
+        int current_func_line = 0;
     };
 
     void RegisterBuiltins(SemanticContext& ctx);
 
-    int DeclareIdentifier(
-        SemanticContext& ctx,
-        int leIdx,
-        int currentScope);
+    int DeclareIdentifier(SemanticContext& ctx, int lex_row_idx, int current_scope);
 
-    int ResolveVariableOrFunc(SemanticContext& ctx, int leIdx);
+    int ResolveVariableOrFunc(SemanticContext& ctx, int lex_rwo_idx);
     void CheckCondition(SemanticContext& ctx, int& pos, int line);
-    ExprType EvaluateFunctionCall(SemanticContext& ctx, int funcItIdx, int& pos, int line);
-    ExprType EvaluateArrayAccess(SemanticContext& ctx, int arrItIdx, int& pos, int line);
+    ExprType EvaluateFunctionCall(SemanticContext& ctx, int func_it_idx, int& pos, int line);
+    ExprType EvaluateArrayAccess(SemanticContext& ctx, int array_it_idx, int& pos, int line);
     ExprType EvaluateExpression(SemanticContext& ctx, int& pos);
 
     void HandleFunction(SemanticContext& ctx, int& i, int line);

@@ -1,20 +1,32 @@
 #pragma once
-#define PARM_IN     L"-in:"             // ключ для файла исходного кода
-#define PARM_OUT    L"-out:"            // ключ для файла объектного кода
-#define PARM_LOG    L"-log:"            // ключ для файла журнала
-#define PARM_MAX_SIZE 300               // максимальная длинна строки параметра
-#define PARM_OUT_DEFAULT_EXT L".out"    // расширение файла объектного кода по умолчанию
-#define PARM_LOG_DEFAULT_EXT L".log"    // расширение файла протокола по умолчанию
+#include <tchar.h>
 
-namespace Parm          // обработка входных параметров
+#define PARM_IN   L"-in:"
+#define PARM_OUT  L"-out:"
+#define PARM_LOG  L"-log:"
+
+#define PARM_MFST L"-mfst"   // вывод дерева разбора MFST
+#define PARM_LT   L"-lt"     // таблица лексем до и после ОПЗ в 2 столбца
+#define PARM_IT   L"-it"     // таблица идентификаторов
+#define PARM_DIS  L"-dis"    // дизассемблер байт-кода
+
+#define PARM_MAX_SIZE 300
+#define PARM_OUT_DEFAULT_EXT L".out"
+#define PARM_LOG_DEFAULT_EXT L".log"
+
+namespace Parm
 {
-    struct PARM         // входные параметры
+    struct PARM
     {
-        wchar_t in[PARM_MAX_SIZE];      // -in:   имя файла исходного кода
-        wchar_t out[PARM_MAX_SIZE];     // -out:  имя файла объектного кода
-        wchar_t log[PARM_MAX_SIZE];     // -log:  имя файла протокола
+        wchar_t in[PARM_MAX_SIZE];
+        wchar_t out[PARM_MAX_SIZE];
+        wchar_t log[PARM_MAX_SIZE];
+
+        bool show_mfst = false;
+        bool show_lt = false;
+        bool show_it = false;
+        bool show_dis = false;
     };
 
-    //int main(int argc, char* argv[])
-    PARM getparm(int argc, wchar_t* argv[]); // сформировать struct PARM на основе параметров функции main
-};
+    PARM getparm(int argc, _TCHAR* argv[]);
+}

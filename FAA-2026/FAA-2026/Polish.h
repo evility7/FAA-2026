@@ -9,15 +9,15 @@
 namespace Polish
 {
     struct FuncCall {
-        LT::Entry funcEntry;
+        LT::Entry func_entry;
         int depth = 0;
-        int argCount = 0;
-        bool hasArgTokens = false;
+        int arg_count = 0;
+        bool has_arg_tokens = false;
     };
 
     int GetPriority(const LT::Entry& lex);
 
-    bool IsUnaryMinus(char prevLex);
+    bool IsUnaryMinus(char prev_lex);
 
     bool BuildPolishNotation(
         int start_pos,

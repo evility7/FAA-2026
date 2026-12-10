@@ -14,45 +14,32 @@
 extern int FST_TRACE_n;
 extern char rbuf[205], sbuf[1024], lbuf[1024];
 
-//#define MFST_TRACE_ON
-
-#ifdef MFST_TRACE_ON
-#define MFST_TRACE_START std::cout << std::setw(4) << std::left << "Шаг" << ": " \
+#define MFST_TRACE_START if (trace_on) { std::cout << std::setw(4) << std::left << "Шаг" << ": " \
     << std::setw(20) << std::left << "Правило" \
     << std::setw(30) << std::left << "Входная лента" \
-    << std::setw(20) << std::left << "Стек" << std::endl;
+    << std::setw(20) << std::left << "Стек" << std::endl; }
 
-#define MFST_TRACE1  std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
+#define MFST_TRACE1  if (trace_on) { std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
                      << std::setw(20) << std::left << rule.getCRule(rbuf, nrulechain) \
                      << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
                      << std::setw(20) << std::left << getCSt(sbuf) \
-                     << std::endl;
-#define MFST_TRACE2  std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " \
+                     << std::endl; }
+#define MFST_TRACE2  if (trace_on) { std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " \
                      << std::setw(20) << std::left << " " \
                      << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
                      << std::setw(20) << std::left << getCSt(sbuf) \
-                     << std::endl;
-#define MFST_TRACE3  std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
+                     << std::endl; }
+#define MFST_TRACE3  if (trace_on) { std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
                      << std::setw(20) << std::left << " " \
                      << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
                      << std::setw(20) << std::left << getCSt(sbuf) \
-                     << std::endl;
-#define MFST_TRACE4(c) std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " << std::setw(20) << std::left << c << std::endl;
-#define MFST_TRACE5(c) std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " << std::setw(20) << std::left << c << std::endl;
-#define MFST_TRACE6(c,k) std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " << std::setw(20) << std::left << c << k << std::endl;
-#define MFST_TRACE7  std::cout << std::setw(4) << std::left << state.lenta_position << ": " \
+                     << std::endl; }
+#define MFST_TRACE4(c) if (trace_on) { std::cout << std::setw(4) << std::left << ++FST_TRACE_n << ": " << std::setw(20) << std::left << c << std::endl; }
+#define MFST_TRACE5(c) if (trace_on) { std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " << std::setw(20) << std::left << c << std::endl; }
+#define MFST_TRACE6(c,k) if (trace_on) { std::cout << std::setw(4) << std::left << FST_TRACE_n << ": " << std::setw(20) << std::left << c << k << std::endl; }
+#define MFST_TRACE7  if (trace_on) { std::cout << std::setw(4) << std::left << state.lenta_position << ": " \
                      << std::setw(20) << std::left << rule.getCRule(rbuf, state.nrulechain) \
-                     << std::endl;
-#else
-#define MFST_TRACE_START
-#define MFST_TRACE1
-#define MFST_TRACE2
-#define MFST_TRACE3
-#define MFST_TRACE4(c)
-#define MFST_TRACE5(c)
-#define MFST_TRACE6(c,k)
-#define MFST_TRACE7
-#endif
+                     << std::endl; }
 
 typedef std::stack<short> MFSTSTSTACK;
 
@@ -121,11 +108,13 @@ namespace MFST
         Lex::Lex lex;
         MFSTSTSTACK st;
         MFSTSTATE storestate;
+        bool trace_on;
 
         Mfst();
         Mfst(
             Lex::Lex plex,
-            GRB::Greibach pgrebach
+            GRB::Greibach pgrebach,
+            bool ptrace_on = false
         );
 
         ~Mfst();
@@ -145,6 +134,7 @@ namespace MFST
         );
         void printdiagnosis();
         void printrules();
+        void printrules(std::ostream& out);
 
         struct Deducation
         {
