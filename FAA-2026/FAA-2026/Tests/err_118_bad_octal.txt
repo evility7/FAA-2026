@@ -1,3 +1,0 @@
-START;
-    set int a = 89x0;
-END;

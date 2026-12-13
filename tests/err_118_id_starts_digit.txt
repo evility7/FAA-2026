@@ -1,0 +1,3 @@
+START;
+    set int 1abc = 10;
+END;

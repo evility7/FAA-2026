@@ -1,0 +1,64 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="C6i2xUB7RWNHoKwvokLO">
+    <mxGraphModel dx="1028" dy="703" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=center;fontFamily=Times New Roman;fontSize=14;fontStyle=1;spacingTop=8;" value="Лексический анализатор" vertex="1">
+          <mxGeometry height="220" width="600" x="210" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="src" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Исходный код" vertex="1">
+          <mxGeometry height="60" width="130" x="30" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_in" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Модуль ввода и&#xa;контроля символов&#xa;(In)" vertex="1">
+          <mxGeometry height="80" width="150" x="240" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="scan" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Сканер и&#xa;выделение токенов" vertex="1">
+          <mxGeometry height="80" width="150" x="440" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="fst" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Распознаватель и&#xa;конечные автоматы&#xa;(FST)" vertex="1">
+          <mxGeometry height="80" width="150" x="640" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tl" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;лексем" vertex="1">
+          <mxGeometry height="60" width="140" x="870" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ti" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
+          <mxGeometry height="60" width="140" x="870" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="src" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="mod_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="mod_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="scan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="fst">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="fst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="tl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835" y="130" />
+              <mxPoint x="835" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="fst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ti">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835" y="170" />
+              <mxPoint x="835" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="295.0000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ybuTlIiG6VkWUnpgfQwn-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-family: &amp;quot;Times New Roman&amp;quot;; font-size: 13px;&quot;&gt;Протокол работы&lt;/span&gt;&lt;br style=&quot;font-family: &amp;quot;Times New Roman&amp;quot;; font-size: 13px;&quot;&gt;&lt;span style=&quot;font-family: &amp;quot;Times New Roman&amp;quot;; font-size: 13px;&quot;&gt;лексического анализатора&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="170" x="425" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

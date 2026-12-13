@@ -1,0 +1,14 @@
+Дизассемблированный листинг байт-кода:
+main: ip=0 locals=2
+constants:
+  [0] 0
+  [1] 10
+code:
+    0: PUSH_CONST 0
+    3: STORE_LOCAL 0
+    6: PUSH_CONST 1
+    9: LOAD_LOCAL 0
+   12: DIV
+   13: STORE_LOCAL 1
+   16: HALT
+Ошибка 401: Деление на ноль, строка -1, позиция -1

@@ -1,0 +1,4 @@
+START;
+    set int z = 0;
+    set int r = 10 / z;
+END;

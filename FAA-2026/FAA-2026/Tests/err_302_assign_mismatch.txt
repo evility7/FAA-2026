@@ -1,3 +1,0 @@
-START;
-    set int x = 'text';
-END;

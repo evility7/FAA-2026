@@ -1,0 +1,248 @@
+---- Протокол ------ 14.12.2026 02:03:57 -----
+---- Параметры ------
+-log: logs\00_ok_full.log
+-out: out\00_ok_full.out
+-in:  00_ok_full.txt
+
+---- Исходные данные ------
+Всего символов : 1334
+Всего строк    : 45
+Пропущено      : 0
+
+---- Таблица лексем (после ОПЗ) ------
+  2: fti(t[]i,ti,ti):
+  3: sti=l;
+  4: sti=l;
+  5: wiic:##
+  6: sti=ii]ii]ivlv-;####
+  7: uilc:##
+  8: si[i]=l;
+  9: e:
+ 10: si[i]=i;
+ 11: n;
+ 12: si=iii]v;#
+ 13: si=ilv;
+ 14: n;
+ 15: ri;
+ 16: n;
+ 18: fti(ti):
+ 19: sti=lll@3i;###
+ 20: ilc?si=lll@3i:si=lll@3i!;########
+ 21: ri;
+ 22: n;
+ 24: a;
+ 25: st[l]i;
+ 26: sti=l;
+ 27: si[l]=ll@2iiv;##
+ 28: si[l]=ll-lvllvv;##
+ 29: si[l]=ilc?l:l!l-v;####
+ 30: pl;
+ 31: sti;
+ 32: qi;
+ 33: sti=i@1i;#
+ 34: sti=ili@3i;###
+ 35: i@1i;#
+ 36: sti=i@1i;#
+ 37: pl;
+ 38: pi@1i;#
+ 39: uilc:##
+ 40: pi;
+ 41: e:
+ 42: pl;
+ 43: n;
+ 44: b;
+
+---- Таблица идентификаторов ------
+№    Идентификатор     Тип       Вид       Область   Индекс ТЛ   Значение
+0    apply_discount    INT       FUNC      0         2           -
+1    prices            INT       PAR       1         7           [0]
+2    count             INT       PAR       1         10          -
+3    percent           INT       PAR       1         13          -
+4    i                 INT       VAR       1         18          0
+5    0                 INT       LIT       0         20          0
+6    total             INT       VAR       1         24          0
+7    item              INT       VAR       2         37          0
+8    100               INT       LIT       0         53          100
+9    10                INT       LIT       0         59          10
+10   1                 INT       LIT       0         97          1
+11   get_status        STR       FUNC      0         108         -
+12   sum               INT       PAR       5         111         -
+13   res               STR       VAR       5         116         ''
+14   copy              STR       FUNC      0         118         -
+15   L16               STR       LIT       0         120         "Базовый заказ"
+16   12                INT       LIT       0         124         12
+17   L18               STR       LIT       0         139         "VIP-заказ"
+18   8                 INT       LIT       0         143         8
+19   L20               STR       LIT       0         151         "Обычный заказ"
+20   6                 INT       LIT       0         155         6
+21   3                 INT       LIT       0         168         3
+22   cart              INT       VAR       6         170         [3]
+23   base_fee          INT       VAR       6         174         0
+24   pow               INT       FUNC      0         184         -
+25   20                INT       LIT       0         202         20
+26   2                 INT       LIT       0         205         2
+27   17                INT       LIT       0         207         17
+28   5                 INT       LIT       0         209         5
+29   41                INT       LIT       0         225         41
+30   30                INT       LIT       0         227         30
+31   L32               STR       LIT       0         234         "Введите размер скидки в процентах: "
+32   raw_disc          STR       VAR       6         238         ''
+33   disc              INT       VAR       6         245         0
+34   to_int            INT       FUNC      0         247         -
+35   final_sum         INT       VAR       6         254         0
+36   status            STR       VAR       6         272         ''
+37   L38               STR       LIT       0         280         "Итого к оплате: "
+38   to_str            STR       FUNC      0         283         -
+39   L40               STR       LIT       0         301         "Бесплатная доставка недоступна"
+
+--- Дерево разбора MFST ---
+0   : S->fTS              
+1   : T->ti(P):Bn;        
+4   : P->t[]i,P           
+9   : P->ti,P             
+12  : P->ti               
+16  : B->sDB              
+17  : D->ti=E;            
+20  : E->l                
+22  : B->sDB              
+23  : D->ti=E;            
+26  : E->l                
+28  : B->wLB              
+29  : L->(EcE):Bn;        
+30  : E->i                
+32  : E->i                
+35  : B->sDB              
+36  : D->ti=E;            
+39  : E->i[E]M            
+41  : E->i                
+43  : M->-EM              
+44  : E->(E)              
+45  : E->i[E]M            
+47  : E->i                
+49  : M->vE               
+50  : E->i                
+52  : M->vE               
+53  : E->l                
+55  : B->uIB              
+56  : I->(EcE):Be:Bn;     
+57  : E->i                
+59  : E->l                
+62  : B->sD               
+63  : D->i[E]=E;          
+65  : E->i                
+68  : E->l                
+72  : B->sD               
+73  : D->i[E]=E;          
+75  : E->i                
+78  : E->i                
+82  : B->sDB              
+83  : D->i=E;             
+85  : E->iM               
+86  : M->vE               
+87  : E->i[E]             
+89  : E->i                
+92  : B->sD               
+93  : D->i=E;             
+95  : E->iM               
+96  : M->vE               
+97  : E->l                
+101 : B->rE;              
+102 : E->i                
+106 : S->fTS              
+107 : T->ti(P):Bn;        
+110 : P->ti               
+114 : B->sDB              
+115 : D->ti=E;            
+118 : E->i(W)             
+120 : W->l,W              
+122 : W->l,W              
+124 : W->l                
+127 : B->u(EcE)hAeA;B     
+129 : E->i                
+131 : E->l                
+134 : A->si=E             
+137 : E->i(W)             
+139 : W->l,W              
+141 : W->l,W              
+143 : W->l                
+146 : A->si=E             
+149 : E->i(W)             
+151 : W->l,W              
+153 : W->l,W              
+155 : W->l                
+158 : B->rE;              
+159 : E->i                
+163 : S->a;Bb;            
+165 : B->sDB              
+166 : D->t[l]i;           
+172 : B->sDB              
+173 : D->ti=E;            
+176 : E->l                
+178 : B->sDB              
+179 : D->i[E]=E;          
+181 : E->l                
+184 : E->i(W)M            
+186 : W->l,W              
+188 : W->l                
+190 : M->vE               
+191 : E->i                
+193 : B->sDB              
+194 : D->i[E]=E;          
+196 : E->l                
+199 : E->(E)M             
+200 : E->lM               
+201 : M->-E               
+202 : E->l                
+204 : M->vEM              
+205 : E->lM               
+206 : M->vE               
+207 : E->l                
+208 : M->vE               
+209 : E->l                
+211 : B->sDB              
+212 : D->i[E]=E;          
+214 : E->l                
+217 : E->(E)M             
+218 : E->u(EcE)hEeE       
+220 : E->i                
+222 : E->l                
+225 : E->l                
+227 : E->l                
+229 : M->vE               
+230 : E->-l               
+233 : B->pE;B             
+234 : E->l                
+236 : B->sDB              
+237 : D->ti;              
+240 : B->qi;B             
+243 : B->sDB              
+244 : D->ti=E;            
+247 : E->i(W)             
+249 : W->i                
+252 : B->sDB              
+253 : D->ti=E;            
+256 : E->i(W)             
+258 : W->i,W              
+260 : W->l,W              
+262 : W->i                
+265 : B->i(W);B           
+267 : W->i                
+270 : B->sDB              
+271 : D->ti=E;            
+274 : E->i(W)             
+276 : W->i                
+279 : B->pE;B             
+280 : E->l                
+282 : B->pE;B             
+283 : E->i(W)             
+285 : W->i                
+288 : B->uI               
+289 : I->(EcE):Be:Bn;     
+290 : E->i                
+292 : E->l                
+295 : B->pE;              
+296 : E->i                
+300 : B->pE;              
+301 : E->l                
+
+Ошибка 407: Недопустимое значение аргумента стандартной функции, строка -1, позиция -1

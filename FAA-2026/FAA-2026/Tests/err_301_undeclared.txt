@@ -1,3 +1,0 @@
-START;
-    set x = 5;
-END;

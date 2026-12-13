@@ -8,8 +8,8 @@
 #include <cctype>
 #include <climits>
 
-namespace Lex
-{
+namespace Lex {
+
     void SkipComment(const In::IN& in, int& i, int& line, int& col) {
         int start_line = line;
         int start_col = col;
@@ -21,15 +21,16 @@ namespace Lex
             if (in.text[i] == '*' && in.text[i + 1] == '*') {
                 i += 1;
                 col += 2;
+
                 return;
             }
+
             col++;
             i++;
         }
 
-        throw ERROR_THROW_IN(103, start_line, start_col);
+        throw ERROR_THROW_IN(103, start_line, start_col); // Ошибка 103: Незавершённый комментарий (отсутствует закрывающее ** до конца строки)
     }
-
 
     int ProcessIdentifier(const char* token, LT::LexTable& lextable, IT::IdTable& idtable,
         IT::IDDATATYPE current_type, IT::IDTYPE current_idtype,
@@ -57,11 +58,17 @@ namespace Lex
             entry_it.is_array = is_array;
 
             if (is_array) {
-                if (entry_it.iddatatype == IT::STR) entry_it.value.varr_str.size = array_size;
-                else entry_it.value.varr_int.size = array_size;
+                if (entry_it.iddatatype == IT::STR) {
+                    entry_it.value.varr_str.size = array_size;
+                }
+                else {
+                    entry_it.value.varr_int.size = array_size;
+                }
             }
             else {
-                if (entry_it.iddatatype == IT::INT) entry_it.value.vint = TI_INT_DEFAULT;
+                if (entry_it.iddatatype == IT::INT) {
+                    entry_it.value.vint = TI_INT_DEFAULT;
+                }
                 else if (entry_it.iddatatype == IT::STR) {
                     entry_it.value.vstr.len = 0;
                     entry_it.value.vstr.str[0] = '\0';
@@ -75,13 +82,15 @@ namespace Lex
         }
 
         IT::Add(idtable, entry_it);
+
         return idtable.size - 1;
     }
 
     int ProcessNumericLiteral(const char* token, int line, int col,
         LT::LexTable& lextable, IT::IdTable& idtable) {
+
         if (token == nullptr || token[0] == '\0') {
-            throw ERROR_THROW_IN(117, line, col);
+            throw ERROR_THROW_IN(117, line, col); // Ошибка 117: Недопустимый формат литерала
         }
 
         size_t len = std::strlen(token);
@@ -95,16 +104,19 @@ namespace Lex
         if (is_octal) {
             base = 8;
             size_t digits_len = len - 2;
+
             if (digits_len >= sizeof(buf)) {
-                throw ERROR_THROW_IN(102, line, col);
+                throw ERROR_THROW_IN(102, line, col); // Ошибка 102: Переполнение целочисленного литерала (допустимый диапазон: -2147483648 .. 2147483647)
             }
+
             std::memcpy(buf, token, digits_len);
             buf[digits_len] = '\0';
         }
         else {
             if (len >= sizeof(buf)) {
-                throw ERROR_THROW_IN(102, line, col);
+                throw ERROR_THROW_IN(102, line, col); // Ошибка 102: Переполнение целочисленного литерала (допустимый диапазон: -2147483648 .. 2147483647)
             }
+
             std::memcpy(buf, token, len);
             buf[len] = '\0';
         }
@@ -115,13 +127,14 @@ namespace Lex
 
         if (errno == ERANGE || end_ptr == buf || *end_ptr != '\0' ||
             val > (long long)INT_MAX || val < (long long)INT_MIN) {
-            throw ERROR_THROW_IN(102, line, col);
+            throw ERROR_THROW_IN(102, line, col); // Ошибка 102: Переполнение целочисленного литерала (допустимый диапазон: -2147483648 .. 2147483647)
         }
 
         int int_val = (int)val;
 
         for (int i = 0; i < idtable.size; i++) {
             const IT::Entry& item = idtable.table[i];
+
             if (item.idtype == IT::L && item.iddatatype == IT::INT &&
                 !item.is_array && item.value.vint == int_val) {
                 return i;
@@ -140,42 +153,44 @@ namespace Lex
         it_entry.value.vint = int_val;
 
         IT::Add(idtable, it_entry);
+
         return idtable.size - 1;
     }
 
     void ProcessStringLiteral(In::IN& in, int& i, int current_line, int& start_col,
         LT::LexTable& lextable, IT::IdTable& idtable) {
+
         char str_buf[TI_STR_MAXSIZE] = "";
         int str_len = 0;
         i++;
 
-        while (i < in.size && in.text[i] != '\'' && in.text[i] != IN_CODE_ENDL)
-        {
+        while (i < in.size && in.text[i] != '\'' && in.text[i] != IN_CODE_ENDL) {
             unsigned char ch = in.text[i];
 
-            if (str_len >= TI_STR_MAXSIZE - 1)
-            {
-                throw ERROR_THROW_IN(105, current_line, start_col + 1);
+            if (str_len >= TI_STR_MAXSIZE - 1) {
+                throw ERROR_THROW_IN(105, current_line, start_col + 1); // Ошибка 105: Превышен максимальный размер строкового литерала (максимум 255 символов, буфер 256 байт с учётом '\0')
             }
+
             str_buf[str_len++] = char(ch);
             start_col++;
             i++;
         }
 
-        if (i >= in.size || in.text[i] != '\'')
-        {
-            throw ERROR_THROW_IN(101, current_line, start_col + 1);
+        if (i >= in.size || in.text[i] != '\'') {
+            throw ERROR_THROW_IN(101, current_line, start_col + 1); // Ошибка 101: Не закрыта строковая константа (отсутствует завершающая кавычка ')
         }
 
         str_buf[str_len] = '\0';
 
         for (int idx = 0; idx < idtable.size; idx++) {
             const IT::Entry& item = idtable.table[idx];
+
             if (item.idtype == IT::L && item.iddatatype == IT::STR &&
                 !item.is_array && item.value.vstr.len == (unsigned char)str_len &&
                 std::strcmp(item.value.vstr.str, str_buf) == 0) {
                 LT::Entry entry(LEX_LITERAL, current_line, idx, '\0');
                 LT::Add(lextable, entry);
+
                 return;
             }
         }
@@ -190,7 +205,6 @@ namespace Lex
 
         it_entry.value.vstr.len = (unsigned char)str_len;
         strncpy_s(it_entry.value.vstr.str, TI_STR_MAXSIZE, str_buf, _TRUNCATE);
-
         snprintf(it_entry.id, sizeof(it_entry.id), "L%d", idtable.size + 1);
 
         IT::Add(idtable, it_entry);
@@ -202,6 +216,7 @@ namespace Lex
     LT::Entry AnalyzeToken(const char* token, int current_line, int current_col,
         LT::LexTable& lextable, IT::IdTable& idtable, IT::IDDATATYPE current_type,
         IT::IDTYPE current_idtype, bool is_array, int array_size, bool is_declaration) {
+
         LT::Entry entry('\0', current_line, int(LT_TI_NULLIDX), '\0');
 
         if (token == nullptr || token[0] == '\0') {
@@ -214,9 +229,11 @@ namespace Lex
 
             if (symbol_lex != '\0') {
                 entry.lexema[0] = symbol_lex;
+
                 if (symbol_lex == LEX_CMP || symbol_lex == LEX_PLUS || symbol_lex == LEX_MINUS) {
                     entry.op = (unsigned char)symbol;
                 }
+
                 return entry;
             }
         }
@@ -228,36 +245,42 @@ namespace Lex
                 entry.lexema[0] = FST::FST_TABLE[i].lexeme;
 
                 switch (entry.lexema[0]) {
-                case LEX_CMP:
+                case LEX_CMP: {
                     entry.op = (unsigned char)token[0];
                     break;
+                }
 
-                case LEX_ID:
+                case LEX_ID: {
                     if (std::strlen(token) >= ID_MAXSIZE) {
-                        throw ERROR_THROW_IN(121, current_line, current_col);
+                        throw ERROR_THROW_IN(121, current_line, current_col); // Ошибка 121: Превышена максимальная длина идентификатора (максимум 31 символ, буфер 32 байта с учётом '\0')
                     }
+
                     entry.idxTI = ProcessIdentifier(token, lextable, idtable, current_type,
                         current_idtype, is_array, array_size, is_declaration);
                     break;
+                }
 
-                case LEX_LITERAL:
+                case LEX_LITERAL: {
                     entry.idxTI = ProcessNumericLiteral(token, current_line, current_col, lextable, idtable);
                     break;
+                }
 
-                default:
+                default: {
                     break;
+                }
                 }
 
                 return entry;
             }
         }
-        throw ERROR_THROW_IN(118, current_line, current_col);
-    }
 
+        throw ERROR_THROW_IN(118, current_line, current_col); // Ошибка 118: Нераспознанная лексема (некорректный идентификатор, числовой литерал или ключевое слово)
+    }
     void FlushTokenBuffer(char* token, int& token_idx, int current_line, int current_col,
         LT::LexTable& lextable, IT::IdTable& idtable, IT::IDDATATYPE& current_type,
         bool& is_function, bool& is_parameters, int& param_paren_depth, bool& is_array,
         int& array_size, bool& is_declaration, IT::IDTYPE& current_idtype) {
+
         if (token_idx <= 0) {
             token_idx = 0;
             return;
@@ -281,7 +304,7 @@ namespace Lex
         LT::Add(lextable, entry);
 
         switch (lex) {
-        case LEX_INT:
+        case LEX_INT: {
             is_declaration = true;
             is_array = false;
             array_size = 0;
@@ -294,41 +317,57 @@ namespace Lex
             }
 
             break;
+        }
 
-        case LEX_LITERAL:
+        case LEX_LITERAL: {
             if (is_declaration && is_array) {
                 const IT::Entry& id_entry = idtable.table[entry.idxTI];
+
                 if (id_entry.iddatatype != IT::INT || id_entry.value.vint <= 0 || id_entry.value.vint > TI_ARR_MAXSIZE) {
-                    throw ERROR_THROW_IN(120, current_line, current_col);
+                    throw ERROR_THROW_IN(120, current_line, current_col); // Ошибка 120: Недопустимый размер массива (допустимый диапазон: от 1 до 128 элементов)
                 }
+
                 array_size = id_entry.value.vint;
             }
-            break;
 
-        case LEX_ID:
+            break;
+        }
+
+        case LEX_ID: {
             if (is_declaration) {
                 is_declaration = false;
                 is_array = false;
                 array_size = 0;
             }
-            break;
 
-        case LEX_FUN:
+            break;
+        }
+
+        case LEX_FUN: {
             is_function = true;
             is_parameters = false;
             param_paren_depth = 0;
+
             break;
-        case LEX_COLON:
+        }
+
+        case LEX_COLON: {
             is_function = false;
             is_parameters = false;
             param_paren_depth = 0;
+
             break;
-        case LEX_SEMICOLON:
+        }
+
+        case LEX_SEMICOLON: {
             is_declaration = false;
             is_array = false;
             array_size = 0;
+
             break;
-        case LEX_LEFTHESIS:
+        }
+
+        case LEX_LEFTHESIS: {
             if (is_function && param_paren_depth == 0) {
                 is_parameters = true;
                 param_paren_depth++;
@@ -336,8 +375,11 @@ namespace Lex
             else if (is_function) {
                 param_paren_depth++;
             }
+
             break;
-        case LEX_RIGHTTHESIS:
+        }
+
+        case LEX_RIGHTTHESIS: {
             if (is_function && is_parameters) {
                 if (param_paren_depth == 1) {
                     param_paren_depth = 0;
@@ -348,17 +390,26 @@ namespace Lex
                     param_paren_depth--;
                 }
             }
+
             break;
-        case LEX_LEFTBRACKET:
+        }
+
+        case LEX_LEFTBRACKET: {
             if (is_declaration) {
                 is_array = true;
             }
-            break;
-        default:
+
             break;
         }
+
+        default: {
+            break;
+        }
+        }
+
         token_idx = 0;
     }
+
     void Analyze(In::IN& in, LT::LexTable& lextable, IT::IdTable& idtable) {
         int current_line = 1;
         int current_col = 0;
@@ -380,48 +431,62 @@ namespace Lex
 
         for (int i = 0; i < in.size; i++) {
             unsigned char ch = in.text[i];
+
             switch (ch) {
-            case IN_CODE_ENDL:
+            case IN_CODE_ENDL: {
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
                 current_line++;
                 current_col = 0;
                 token_start_col = 1;
+
                 continue;
-            case '\r':
+            }
+
+            case '\r': {
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
+
                 continue;
+            }
+
             case 0xA0:
             case ' ':
             case '\t':
             case '\v':
-            case '\f':
+            case '\f': {
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
                 current_col++;
+
                 continue;
+            }
+
             case LEX_COMMA:
             case LEX_COLON:
             case LEX_LEFTHESIS:
             case LEX_RIGHTTHESIS:
             case LEX_LEFTBRACKET:
             case LEX_RIGHTBRACKET:
-            case LEX_SEMICOLON:
+            case LEX_SEMICOLON: {
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
                 current_col++;
+
                 if (token_idx == 0) {
                     token[token_idx++] = (char)ch;
                     FlushTokenBuffer(token, token_idx, current_line, current_col, lextable,
                         idtable, current_type, is_function, is_parameters, param_paren_depth,
                         is_array, array_size, is_declaration, current_idtype);
                 }
+
                 continue;
+            }
+
             case '+':
             case '-':
             case '/':
@@ -430,7 +495,7 @@ namespace Lex
             case '=':
             case '!':
             case '<':
-            case '>':
+            case '>': {
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
@@ -446,49 +511,60 @@ namespace Lex
                 else if (ch == '*' && i + 1 < in.size && in.text[i + 1] == '*') {
                     token_idx = 0;
                     SkipComment(in, i, current_line, current_col);
+
                     continue;
                 }
 
                 FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                     idtable, current_type, is_function, is_parameters, param_paren_depth,
                     is_array, array_size, is_declaration, current_idtype);
+
                 continue;
-                case '\'':
+            }
+
+            case '\'': {
+                FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
+                    idtable, current_type, is_function, is_parameters, param_paren_depth,
+                    is_array, array_size, is_declaration, current_idtype);
+                current_col++;
+                token_start_col = current_col;
+
+                if (is_declaration && is_array) {
+                    throw ERROR_THROW_IN(120, current_line, current_col); // Ошибка 120: Недопустимый размер массива (допустимый диапазон: от 1 до 128 элементов)
+                }
+
+                ProcessStringLiteral(in, i, current_line, current_col, lextable, idtable);
+
+                continue;
+            }
+
+            default: {
+                if (std::isspace(ch) != 0) {
                     FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
                         idtable, current_type, is_function, is_parameters, param_paren_depth,
                         is_array, array_size, is_declaration, current_idtype);
                     current_col++;
-                    token_start_col = current_col;
-                    if (is_declaration && is_array) {
-                        throw ERROR_THROW_IN(120, current_line, current_col);
-                    }
-                    ProcessStringLiteral(in, i, current_line, current_col, lextable, idtable);
+
                     continue;
-                default:
-                    if (std::isspace(ch) != 0) {
-                        FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
-                            idtable, current_type, is_function, is_parameters, param_paren_depth,
-                            is_array, array_size, is_declaration, current_idtype);
-                        current_col++;
-                        continue;
-                    }
+                }
 
-                    if (token_idx >= 0 && token_idx < (int)sizeof(token) - 1) {
-                        token[token_idx++] = ch;
-                        current_col++;
-                        if (token_idx == 1) {
-                            token_start_col = current_col;
-                        }
-                    }
-                    else {
-                        throw ERROR_THROW_IN(121, current_line, token_start_col);
-                    }
+                if (token_idx >= 0 && token_idx < (int)sizeof(token) - 1) {
+                    token[token_idx++] = ch;
+                    current_col++;
 
-                    break;
+                    if (token_idx == 1) {
+                        token_start_col = current_col;
+                    }
+                }
+                else {
+                    throw ERROR_THROW_IN(121, current_line, token_start_col); // Ошибка 121: Превышена максимальная длина идентификатора (максимум 31 символ, буфер 32 байта с учётом '\0')
+                }
+                break;
+                }
             }
         }
-        FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
-            idtable, current_type, is_function, is_parameters, param_paren_depth,
-            is_array, array_size, is_declaration, current_idtype);
-    }
+    FlushTokenBuffer(token, token_idx, current_line, token_start_col, lextable,
+        idtable, current_type, is_function, is_parameters, param_paren_depth,
+        is_array, array_size, is_declaration, current_idtype);
+}
 }

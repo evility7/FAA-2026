@@ -2,6 +2,7 @@
 #include "LT.h"
 
 namespace LT {
+
     Entry::Entry() {
         lexema[0] = '\0';
         sn = -1;
@@ -18,23 +19,25 @@ namespace LT {
 
     LexTable Create(int size) {
         if (size <= 0 || size > LT_MAXSIZE) {
-            throw ERROR_THROW(106); // Ошибка: Недопустимый размер таблицы лексем
+            throw ERROR_THROW(106); // Ошибка 106: Недопустимый размер таблицы лексем
         }
+
         Entry* ArrayLex = new Entry[size];
         LexTable ltable;
         ltable.size = 0;
         ltable.maxsize = size;
         ltable.table = ArrayLex;
+
         return ltable;
     }
 
     void Add(LexTable& lextable, Entry entry) {
         if (!lextable.table) {
-            throw ERROR_THROW(107); // Ошибка: Таблица лексем не инициализирована
+            throw ERROR_THROW(107); // Ошибка 107: Таблица лексем не инициализирована
         }
 
         if (lextable.size >= lextable.maxsize) {
-            throw ERROR_THROW(114); // Ошибка: Переполнение таблицы лексем
+            throw ERROR_THROW(114); // Ошибка 114: Переполнение таблицы лексем (максимальный размер: 4096 записей)
         }
 
         lextable.table[lextable.size] = entry;
@@ -43,10 +46,11 @@ namespace LT {
 
     Entry GetEntry(LexTable& lextable, int n) {
         if (!lextable.table) {
-            throw ERROR_THROW(107); // Ошибка: Таблица лексем не инициализирована
+            throw ERROR_THROW(107); // Ошибка 107: Таблица лексем не инициализирована
         }
+
         if (n < 0 || n >= lextable.size) {
-            throw ERROR_THROW(115); // Ошибка: Элемент не найден
+            throw ERROR_THROW(115); // Ошибка 115: Элемент не найден
         }
 
         return lextable.table[n];
@@ -57,7 +61,9 @@ namespace LT {
             delete[] lextable.table;
             lextable.table = nullptr;
         }
+
         lextable.size = 0;
         lextable.maxsize = 0;
     }
+
 }

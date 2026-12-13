@@ -4,78 +4,94 @@
 #include <fstream>
 
 namespace In {
-	bool isAllowedInStrLiteral(unsigned char ch) {
-		static const int rule[256] = IN_CODE_TABLE;
-		if (rule[int(ch)] != IN::T) {
-			return false;
-		}
-		return ch != '\'' && ch != '\n' && ch != '\r';
-	}
 
-	IN getin(wchar_t infile[]) {
-		unsigned char ch;
-		int rule[256] = IN_CODE_TABLE;
-		IN out_struct;
-		out_struct.size = 0;
-		out_struct.ignor = 0;
-		out_struct.lines = 1;
-		int col = 0;
-		out_struct.text = new unsigned char[IN_MAX_LEN_TEXT + 1];
+    bool isAllowedInStrLiteral(unsigned char ch) {
+        static const int rule[256] = IN_CODE_TABLE;
 
-		std::ifstream file(infile, std::ios::binary);
-		if (!file.is_open()) {
-			delete[] out_struct.text;
-			throw ERROR_THROW(110); // Ошибка открытия файла
-		}
+        if (rule[int(ch)] != IN::T) {
+            return false;
+        }
 
-		while (file.get((char&)ch)) {
-			int code = (int)ch;
-			col++;
+        return ch != '\'' && ch != '\n' && ch != '\r';
+    }
 
-			switch (rule[code]) {
-			case IN::F:
-				delete[] out_struct.text;
-				file.close();
-				if (code < 32 || code == 127) {
-					throw ERROR_THROW_IN(122, out_struct.lines, col); // Ошибка: недопустимый управляющий символ
-				}
-				throw ERROR_THROW_IN(111, out_struct.lines, col); // Ошибка: неразрешенный символ
+    IN getin(wchar_t infile[]) {
+        unsigned char ch;
+        int rule[256] = IN_CODE_TABLE;
 
-			case IN::I:
-				if (code != 13) {
-					out_struct.ignor++;
-				}
-				continue;
+        IN out_struct;
+        out_struct.size = 0;
+        out_struct.ignor = 0;
+        out_struct.lines = 1;
+        out_struct.text = new unsigned char[IN_MAX_LEN_TEXT + 1];
 
-			case IN::T:
-				break;
+        int col = 0;
 
-			default:
-				ch = (unsigned char)rule[code];
-				break;
-			}
+        std::ifstream file(infile, std::ios::binary);
 
-			if (out_struct.size >= IN_MAX_LEN_TEXT) {
-				delete[] out_struct.text;
-				file.close();
-				throw ERROR_THROW(113); // Ошибка: превышен максимальный размер исходного кода
-			}
+        if (!file.is_open()) {
+            delete[] out_struct.text;
+            throw ERROR_THROW(110); // Ошибка 110: Ошибка при открытии файла с исходным кодом (-in)
+        }
 
-			out_struct.text[out_struct.size] = ch;
-			out_struct.size++;
+        while (file.get((char&)ch)) {
+            int code = (int)ch;
+            col++;
 
-			if (ch == IN_CODE_ENDL) {
-				out_struct.lines++;
-				col = 0;
-			}
-		}
+            switch (rule[code]) {
+            case IN::F: {
+                delete[] out_struct.text;
+                file.close();
 
-		file.close();
-		if (out_struct.size == 0) {
-			out_struct.lines = 0;
-		}
+                if (code < 32 || code == 127) {
+                    throw ERROR_THROW_IN(122, out_struct.lines, col); // Ошибка 122: Недопустимый управляющий символ в исходном коде
+                }
 
-		out_struct.text[out_struct.size] = '\0';
-		return out_struct;
-	}
-};
+                throw ERROR_THROW_IN(111, out_struct.lines, col); // Ошибка 111: Недопустимый символ в исходном коде
+            }
+
+            case IN::I: {
+                if (code != 13) {
+                    out_struct.ignor++;
+                }
+
+                continue;
+            }
+
+            case IN::T: {
+                break;
+            }
+
+            default: {
+                ch = (unsigned char)rule[code];
+                break;
+            }
+            }
+
+            if (out_struct.size >= IN_MAX_LEN_TEXT) {
+                delete[] out_struct.text;
+                file.close();
+                throw ERROR_THROW(113); // Ошибка 113: Превышен максимальный размер исходного кода (максимум 1048576 байт / 1 МБ)
+            }
+
+            out_struct.text[out_struct.size] = ch;
+            out_struct.size++;
+
+            if (ch == IN_CODE_ENDL) {
+                out_struct.lines++;
+                col = 0;
+            }
+        }
+
+        file.close();
+
+        if (out_struct.size == 0) {
+            out_struct.lines = 0;
+        }
+
+        out_struct.text[out_struct.size] = '\0';
+
+        return out_struct;
+    }
+
+}

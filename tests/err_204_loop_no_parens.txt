@@ -1,0 +1,5 @@
+START;
+    set int i = 0;
+    loop i < 5:
+    end;
+END;

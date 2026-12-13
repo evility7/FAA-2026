@@ -1,6 +1,0 @@
-function int f(int a):
-    return a;
-end;
-START;
-    set int x = f('str');
-END;

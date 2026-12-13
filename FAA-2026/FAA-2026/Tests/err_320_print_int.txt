@@ -1,3 +1,0 @@
-START;
-    print 123;
-END;

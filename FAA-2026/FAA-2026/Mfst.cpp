@@ -1,9 +1,10 @@
 #include "Mfst.h"
+
 int FST_TRACE_n = -1;
 char rbuf[205], sbuf[1024], lbuf[1024];
 
-namespace MFST
-{
+namespace MFST {
+
     MfstState::MfstState() {
         lenta_position = 0;
         nrule = -1;
@@ -58,6 +59,7 @@ namespace MFST
         lenta_size = (short)alloc_size;
 
         lenta = new GRBALPHABET[alloc_size];
+
         for (size_t k = 0; k < (size_t)lex.lextable.size; k++) {
             lenta[k] = GRB::Rule::Chain::T(lex.lextable.table[k].lexema[0]);
         }
@@ -74,8 +76,10 @@ namespace MFST
     Mfst::~Mfst() {
         delete[] lenta;
         lenta = nullptr;
+
         delete[] deducation.nrules;
         deducation.nrules = nullptr;
+
         delete[] deducation.nrulechains;
         deducation.nrulechains = nullptr;
     }
@@ -90,6 +94,7 @@ namespace MFST
         }
 
         buf[size] = '\0';
+
         return buf;
     }
 
@@ -106,6 +111,7 @@ namespace MFST
         }
 
         buf[index_buf] = '\0';
+
         return buf;
     }
 
@@ -117,6 +123,7 @@ namespace MFST
             Error::ERROR err = Error::geterror(errorId);
 
             int err_line = 0;
+
             if (diagnosis[n].lenta_position < lex.lextable.size) {
                 err_line = lex.lextable.table[diagnosis[n].lenta_position].sn;
             }
@@ -139,8 +146,10 @@ namespace MFST
         }
 
         bool result = (k < MFST_DIAGN_NUMBER);
+
         if (result) {
             diagnosis[k] = MfstDiagnosis(lenta_position, pprc_step, nrule, nrulechain);
+
             for (short j = k + 1; j < MFST_DIAGN_NUMBER; j++) {
                 diagnosis[j].lenta_position = -1;
             }
@@ -152,6 +161,7 @@ namespace MFST
     bool Mfst::savestate() {
         storestate.push(MfstState(lenta_position, st, nrule, nrulechain));
         MFST_TRACE6("SAVESTATE: ", storestate.size())
+
             return true;
     }
 
@@ -194,8 +204,10 @@ namespace MFST
             }
             else if (GRB::Rule::Chain::isN(st.top())) {
                 GRB::Rule rule;
+
                 if ((nrule = grebach.getRule(st.top(), rule)) >= 0) {
                     GRB::Rule::Chain chain;
+
                     if ((nrulechain = rule.getNextChain(lenta[lenta_position], chain, nrulechain)) >= 0) {
                         MFST_TRACE1
 
@@ -240,13 +252,16 @@ namespace MFST
 
         return result;
     }
-
     void Mfst::printdiagnosis() {
-        if (!trace_on) return;
+        if (!trace_on) {
+            return;
+        }
+
         char buf[MFST_DIAGN_MAXSIZE];
 
         for (short i = 0; i < MFST_DIAGN_NUMBER; i++) {
             getDiagnosis(i, buf);
+
             if (buf[0] != '\0') {
                 std::cout << buf << std::endl;
             }
@@ -264,8 +279,9 @@ namespace MFST
         }
 
         switch (rc_step) {
-        case LENTA_END:
+        case LENTA_END: {
             MFST_TRACE4("------>LENTA_END")
+
                 if (st.empty()) {
                     if (trace_on) {
                         int total_lines = (lex.lextable.size > 0) ? lex.lextable.table[lex.lextable.size - 1].sn : 0;
@@ -273,49 +289,61 @@ namespace MFST
                             << "всего строк " << total_lines << ", "
                             << "синтаксический анализ выполнен без ошибок" << std::endl;
                     }
+
                     result = true;
                 }
                 else {
                     printdiagnosis();
                 }
+
             break;
+        }
 
         case NS_NORULE:
-        case NS_NORULECHAIN:
+        case NS_NORULECHAIN: {
             MFST_TRACE4("------>NS_NORULE")
                 printdiagnosis();
             break;
+        }
 
-        case NS_ERROR:
+        case NS_ERROR: {
             MFST_TRACE4("------>NS_ERROR")
+
                 if (trace_on) {
                     std::cout << "Ошибка в грамматике (неизвестный нетерминал)" << std::endl;
                 }
-            break;
 
-        case SURPRISE:
+            break;
+        }
+
+        case SURPRISE: {
             MFST_TRACE4("------>SURPRISE")
+
                 if (trace_on) {
                     std::cout << "Неожиданный код возврата из step" << std::endl;
                 }
-            break;
 
-        default:
             break;
+        }
+
+        default: {
+            break;
+        }
         }
 
         return result;
     }
 
-
     bool Mfst::savededucation() {
         delete[] deducation.nrules;
         deducation.nrules = nullptr;
+
         delete[] deducation.nrulechains;
         deducation.nrulechains = nullptr;
 
         size_t count = storestate.size();
         deducation.size = (short)count;
+
         if (count > 0) {
             deducation.nrules = new short[deducation.size];
             deducation.nrulechains = new short[deducation.size];

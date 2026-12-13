@@ -1,0 +1,283 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="CgVDGSY-HTrAonqWsu75">
+    <mxGraphModel dx="1061" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="ellipse;shape=doubleEllipse;html=1;fontStyle=1;" value="2" vertex="1">
+          <mxGeometry height="36" width="36" x="380" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="T" parent="1" style="ellipse;html=1;fontStyle=1;" value="T" vertex="1">
+          <mxGeometry height="32" width="32" x="382" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ec" edge="1" parent="1" source="c2" style="endArrow=classic;dashed=1;" target="T">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" parent="1" style="ellipse;html=1;" value="t" vertex="1">
+          <mxGeometry height="28" width="28" x="120" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="28" width="28" x="155" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" parent="1" style="ellipse;html=1;" value="(" vertex="1">
+          <mxGeometry height="28" width="28" x="190" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="P" parent="1" style="ellipse;html=1;" value="P" vertex="1">
+          <mxGeometry height="28" width="28" x="225" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" parent="1" style="ellipse;html=1;" value=")" vertex="1">
+          <mxGeometry height="28" width="28" x="260" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" parent="1" style="ellipse;html=1;" value=":" vertex="1">
+          <mxGeometry height="28" width="28" x="295" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="B1" parent="1" style="ellipse;html=1;" value="B" vertex="1">
+          <mxGeometry height="28" width="28" x="450" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" parent="1" style="ellipse;html=1;" value="n" vertex="1">
+          <mxGeometry height="28" width="28" x="660" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" parent="1" style="ellipse;html=1;" value=";" vertex="1">
+          <mxGeometry height="28" width="28" x="695" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="et1" edge="1" parent="1" source="T" style="endArrow=none;" target="t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et2" edge="1" parent="1" source="T" style="endArrow=none;" target="t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et3" edge="1" parent="1" source="T" style="endArrow=none;" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et4" edge="1" parent="1" source="T" style="endArrow=none;" target="P">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et5" edge="1" parent="1" source="T" style="endArrow=none;" target="t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et6" edge="1" parent="1" source="T" style="endArrow=none;" target="t5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et7" edge="1" parent="1" source="T" style="endArrow=none;" target="B1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et8" edge="1" parent="1" source="T" style="endArrow=none;" target="t6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et9" edge="1" parent="1" source="T" style="endArrow=none;" target="t7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pt" parent="1" style="ellipse;html=1;" value="t" vertex="1">
+          <mxGeometry height="26" width="26" x="200" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="pi" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="26" width="26" x="245" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ep1" edge="1" parent="1" source="P" style="endArrow=none;" target="pt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep2" edge="1" parent="1" source="P" style="endArrow=none;" target="pi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bs" parent="1" style="ellipse;html=1;" value="s" vertex="1">
+          <mxGeometry height="26" width="26" x="340" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" parent="1" style="ellipse;html=1;" value="D" vertex="1">
+          <mxGeometry height="26" width="26" x="400" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="B2" parent="1" style="ellipse;html=1;" value="B" vertex="1">
+          <mxGeometry height="26" width="26" x="600" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1" edge="1" parent="1" source="B1" style="endArrow=none;" target="bs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb2" edge="1" parent="1" source="B1" style="endArrow=none;" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb3" edge="1" parent="1" source="B1" style="endArrow=none;" target="B2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="ellipse;html=1;" value="t" vertex="1">
+          <mxGeometry height="26" width="26" x="260" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="26" width="26" x="295" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="ellipse;html=1;" value="=" vertex="1">
+          <mxGeometry height="26" width="26" x="330" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" parent="1" style="ellipse;html=1;" value="E" vertex="1">
+          <mxGeometry height="26" width="26" x="365" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="ellipse;html=1;" value=";" vertex="1">
+          <mxGeometry height="26" width="26" x="400" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ed1" edge="1" parent="1" source="D1" style="endArrow=none;" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2" edge="1" parent="1" source="D1" style="endArrow=none;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3" edge="1" parent="1" source="D1" style="endArrow=none;" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed4" edge="1" parent="1" source="D1" style="endArrow=none;" target="E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed5" edge="1" parent="1" source="D1" style="endArrow=none;" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_i" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="24" width="24" x="305" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_lp" parent="1" style="ellipse;html=1;" value="(" vertex="1">
+          <mxGeometry height="24" width="24" x="335" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="W1" parent="1" style="ellipse;html=1;" value="W" vertex="1">
+          <mxGeometry height="24" width="24" x="365" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_rp" parent="1" style="ellipse;html=1;" value=")" vertex="1">
+          <mxGeometry height="24" width="24" x="395" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="w1_l" parent="1" style="ellipse;html=1;" value="l" vertex="1">
+          <mxGeometry height="24" width="24" x="365" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="ee1" edge="1" parent="1" source="E1" style="endArrow=none;" target="e1_i">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ee2" edge="1" parent="1" source="E1" style="endArrow=none;" target="e1_lp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ee3" edge="1" parent="1" source="E1" style="endArrow=none;" target="W1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ee4" edge="1" parent="1" source="E1" style="endArrow=none;" target="e1_rp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew1" edge="1" parent="1" source="W1" style="endArrow=none;" target="w1_l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iu" parent="1" style="ellipse;html=1;" value="u" vertex="1">
+          <mxGeometry height="24" width="24" x="450" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ilp" parent="1" style="ellipse;html=1;" value="(" vertex="1">
+          <mxGeometry height="24" width="24" x="480" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="iE1" parent="1" style="ellipse;html=1;" value="E" vertex="1">
+          <mxGeometry height="24" width="24" x="510" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ic" parent="1" style="ellipse;html=1;" value="c" vertex="1">
+          <mxGeometry height="24" width="24" x="540" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="iE2" parent="1" style="ellipse;html=1;" value="E" vertex="1">
+          <mxGeometry height="24" width="24" x="570" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="irp" parent="1" style="ellipse;html=1;" value=")" vertex="1">
+          <mxGeometry height="24" width="24" x="600" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ih" parent="1" style="ellipse;html=1;" value="h" vertex="1">
+          <mxGeometry height="24" width="24" x="630" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" parent="1" style="ellipse;html=1;" value="A" vertex="1">
+          <mxGeometry height="24" width="24" x="690" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ie" parent="1" style="ellipse;html=1;" value="e" vertex="1">
+          <mxGeometry height="24" width="24" x="760" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" parent="1" style="ellipse;html=1;" value="A" vertex="1">
+          <mxGeometry height="24" width="24" x="830" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="isc" parent="1" style="ellipse;html=1;" value=";" vertex="1">
+          <mxGeometry height="24" width="24" x="890" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="B3" parent="1" style="ellipse;html=1;" value="B" vertex="1">
+          <mxGeometry height="24" width="24" x="960" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="eif1" edge="1" parent="1" source="B2" style="endArrow=none;" target="iu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif2" edge="1" parent="1" source="B2" style="endArrow=none;" target="ilp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif3" edge="1" parent="1" source="B2" style="endArrow=none;" target="iE1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif4" edge="1" parent="1" source="B2" style="endArrow=none;" target="ic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif5" edge="1" parent="1" source="B2" style="endArrow=none;" target="iE2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif6" edge="1" parent="1" source="B2" style="endArrow=none;" target="irp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif7" edge="1" parent="1" source="B2" style="endArrow=none;" target="ih">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif8" edge="1" parent="1" source="B2" style="endArrow=none;" target="A1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif9" edge="1" parent="1" source="B2" style="endArrow=none;" target="ie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif10" edge="1" parent="1" source="B2" style="endArrow=none;" target="A2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif11" edge="1" parent="1" source="B2" style="endArrow=none;" target="isc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eif12" edge="1" parent="1" source="B2" style="endArrow=none;" target="B3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie1_i" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="24" width="24" x="510" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="ie2_l" parent="1" style="ellipse;html=1;" value="l" vertex="1">
+          <mxGeometry height="24" width="24" x="570" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="a1_l" parent="1" style="ellipse;html=1;fontSize=10;" value="si=i(l)" vertex="1">
+          <mxGeometry height="26" width="54" x="675" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_l" parent="1" style="ellipse;html=1;fontSize=10;" value="si=i(l)" vertex="1">
+          <mxGeometry height="26" width="54" x="815" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="eie1" edge="1" parent="1" source="iE1" style="endArrow=none;" target="ie1_i">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eie2" edge="1" parent="1" source="iE2" style="endArrow=none;" target="ie2_l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" edge="1" parent="1" source="A1" style="endArrow=none;" target="a1_l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea2" edge="1" parent="1" source="A2" style="endArrow=none;" target="a2_l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rr" parent="1" style="ellipse;html=1;" value="r" vertex="1">
+          <mxGeometry height="24" width="24" x="920" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="rE" parent="1" style="ellipse;html=1;" value="E" vertex="1">
+          <mxGeometry height="24" width="24" x="960" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="rsc" parent="1" style="ellipse;html=1;" value=";" vertex="1">
+          <mxGeometry height="24" width="24" x="1000" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="ri" parent="1" style="ellipse;html=1;" value="i" vertex="1">
+          <mxGeometry height="24" width="24" x="960" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="er1" edge="1" parent="1" source="B3" style="endArrow=none;" target="rr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er2" edge="1" parent="1" source="B3" style="endArrow=none;" target="rE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er3" edge="1" parent="1" source="B3" style="endArrow=none;" target="rsc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er4" edge="1" parent="1" source="rE" style="endArrow=none;" target="ri">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

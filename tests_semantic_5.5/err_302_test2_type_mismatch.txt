@@ -1,0 +1,49 @@
+** Расчет итоговой стоимости корзины товаров с учетом скидки и промокода **
+
+function int apply_discount(int[] prices, int count, int percent):
+    set int i = 0;
+    set int total = 0;
+    loop (i < count):
+        set int item = prices[i] - (prices[i] * percent) / 100;
+        if (item < 10):
+            set prices[i] = 10;
+        else:
+            set prices[i] = item;
+        end;
+        set total = total + prices[i];
+        set i = i + 1;
+    end;
+    return total;
+end;
+
+function str get_status(int sum):
+    set str res = copy('Базовый заказ', 0, 12);
+    if (sum > 100) then set res = copy('VIP-заказ', 0, 8) else set res = copy('Обычный заказ', 0, 6);
+    return res;
+end;
+
+START;
+    set int[3] cart;
+    set int base_fee = 12x0; ** восьмеричное 12 = 10 в десятичной **
+    set cart[0] = pow(3, 3) + base_fee;                      ** 27 + 10 = 37 **
+    set cart[1] = (100 - 20) / 2 + 17 % 5;                   ** 40 + 2 = 42 **
+    set cart[2] = (if (base_fee == 10) then 41 else 30) + -5; ** 41 - 5 = 36 **
+
+    print 'Введите размер скидки в процентах: ';
+    set str raw_disc = 15;
+    input raw_disc;
+    set int disc = to_int(raw_disc);
+
+    set int final_sum = apply_discount(cart, 3, disc);
+    get_status(final_sum); ** вызов функции как инструкции (OP_POP) **
+
+    set str status = get_status(final_sum);
+    print 'Итого к оплате: ';
+    print to_str(final_sum);
+
+    if (status != 'Обычный заказ'):
+        print status;
+    else:
+        print 'Бесплатная доставка недоступна';
+    end;
+END;

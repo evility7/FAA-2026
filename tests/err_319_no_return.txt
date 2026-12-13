@@ -1,0 +1,5 @@
+function int f():
+    set int a = 1;
+end;
+START;
+END;

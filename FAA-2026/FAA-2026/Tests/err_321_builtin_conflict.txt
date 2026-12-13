@@ -1,3 +1,0 @@
-START;
-    set int pow = 10;
-END;

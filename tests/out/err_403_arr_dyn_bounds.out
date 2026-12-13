@@ -1,0 +1,16 @@
+Дизассемблированный листинг байт-кода:
+main: ip=0 locals=2
+constants:
+  [0] 3
+  [1] 5
+  [2] 10
+code:
+    0: ALLOC_ARR slot=0, size=3, type=1
+    6: PUSH_CONST 1
+    9: STORE_LOCAL 1
+   12: LOAD_LOCAL 0
+   15: LOAD_LOCAL 1
+   18: PUSH_CONST 2
+   21: STORE_ARR
+   22: HALT
+Ошибка 403: Выход индекса массива за допустимые границы, строка -1, позиция -1

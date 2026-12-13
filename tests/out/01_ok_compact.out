@@ -1,0 +1,8 @@
+Дизассемблированный листинг байт-кода:
+main: ip=0 locals=0
+constants:
+  [0] 'Hello'
+code:
+    0: PUSH_CONST 0
+    3: PRINT
+    4: HALT

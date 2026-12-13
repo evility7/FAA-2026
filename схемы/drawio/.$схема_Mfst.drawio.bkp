@@ -1,0 +1,83 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="hnN-4sIjcYmZCluscUow">
+    <mxGraphModel dx="1061" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lbl_lenta" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=14;" value="Входная лента (lenta)" vertex="1">
+          <mxGeometry height="30" width="240" x="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="a" vertex="1">
+          <mxGeometry height="35" width="40" x="250" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value=";" vertex="1">
+          <mxGeometry height="35" width="40" x="290" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;fontStyle=1;" value="s" vertex="1">
+          <mxGeometry height="35" width="40" x="330" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="t" vertex="1">
+          <mxGeometry height="35" width="40" x="370" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="..." vertex="1">
+          <mxGeometry height="35" width="40" x="410" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="$" vertex="1">
+          <mxGeometry height="35" width="40" x="450" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="uu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Управляющее устройство&#xa;МП-автомата (MFST)&#xa;+ правила грамматики (GRB)" vertex="1">
+          <mxGeometry height="90" width="240" x="250" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_st" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=14;" value="Рабочий магазин (st)" vertex="1">
+          <mxGeometry height="30" width="160" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="st1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="S" vertex="1">
+          <mxGeometry height="30" width="80" x="100" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="st2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="..." vertex="1">
+          <mxGeometry height="30" width="80" x="100" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="st3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="$" vertex="1">
+          <mxGeometry height="30" width="80" x="100" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_save" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=14;" value="Стек возвратов (storestate)" vertex="1">
+          <mxGeometry height="30" width="180" x="510" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sv1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Состояние k" vertex="1">
+          <mxGeometry height="30" width="120" x="540" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="sv2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="..." vertex="1">
+          <mxGeometry height="30" width="120" x="540" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="sv3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Состояние 0" vertex="1">
+          <mxGeometry height="30" width="120" x="540" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="out_tree" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Дерево разбора&#xa;(deducation)" vertex="1">
+          <mxGeometry height="60" width="150" x="570" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="uu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="uu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;" target="st1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="280" />
+              <mxPoint x="140" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="uu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;" target="sv1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="280" />
+              <mxPoint x="600" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="uu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="out_tree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

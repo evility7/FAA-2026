@@ -1,0 +1,5 @@
+function int (int x):
+    return x;
+end;
+START;
+END;

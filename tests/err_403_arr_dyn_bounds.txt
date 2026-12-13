@@ -1,0 +1,5 @@
+START;
+    set int[3] cart;
+    set int idx = 5;
+    set cart[idx] = 10;
+END;

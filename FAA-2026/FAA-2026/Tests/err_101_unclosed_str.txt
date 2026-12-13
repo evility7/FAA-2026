@@ -1,3 +1,0 @@
-START;
-    set str s = 'hello;
-END;

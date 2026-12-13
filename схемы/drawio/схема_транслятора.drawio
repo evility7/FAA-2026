@@ -1,0 +1,186 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="tGLZdPlIBhtQICSE0lpi">
+    <mxGraphModel dx="1142" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="src" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Исходный код" vertex="1">
+          <mxGeometry height="60" width="130" x="35" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="lex" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Лексический&#xa;анализатор" vertex="1">
+          <mxGeometry height="80" width="130" x="215" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="tl1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;лексем" vertex="1">
+          <mxGeometry height="60" width="130" x="415" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ti1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
+          <mxGeometry height="60" width="130" x="415" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="syn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Синтаксический&#xa;анализатор" vertex="1">
+          <mxGeometry height="80" width="130" x="635" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tree" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Дерево&#xa;разбора" vertex="1">
+          <mxGeometry height="60" width="130" x="825" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="log_lex" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=13;" value="Протокол работы&#xa;лексического анализатора" vertex="1">
+          <mxGeometry height="40" width="170" x="195" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="log_syn" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=13;" value="Протокол работы&#xa;синтаксического анализатора" vertex="1">
+          <mxGeometry height="40" width="180" x="610" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="sem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Семантический&#xa;анализатор" vertex="1">
+          <mxGeometry height="80" width="130" x="45" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="tl2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;лексем" vertex="1">
+          <mxGeometry height="60" width="130" x="225" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ti2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
+          <mxGeometry height="60" width="130" x="225" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="opz" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Преобразователь&#xa;в ОПЗ" vertex="1">
+          <mxGeometry height="80" width="130" x="415" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="tl3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица лексем&#xa;(ОПЗ)" vertex="1">
+          <mxGeometry height="60" width="130" x="605" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ti3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
+          <mxGeometry height="60" width="130" x="605" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="gen" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Генератор кода" vertex="1">
+          <mxGeometry height="80" width="130" x="795" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Байт-код&#xa;(формат FAAb)" vertex="1">
+          <mxGeometry height="60" width="130" x="985" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="log_sem" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=13;" value="Протокол работы&#xa;семантического анализатора" vertex="1">
+          <mxGeometry height="40" width="180" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="log_gen" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=13;" value="Листинг&#xa;байт-кода" vertex="1">
+          <mxGeometry height="40" width="130" x="795" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="src" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="lex">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="lex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="tl1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="180" />
+              <mxPoint x="380" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ti1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="220" />
+              <mxPoint x="380" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="tl1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="syn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="syn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="tree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="lex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="log_lex">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="syn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="log_syn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ti1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;exitX=0.5;exitY=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="sem">
+          <mxGeometry relative="1" x="-0.1107" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="360" />
+              <mxPoint x="77.5" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="tl1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;exitX=1;exitY=0.75;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="sem">
+          <mxGeometry relative="1" x="0.0836" as="geometry">
+            <Array as="points">
+              <mxPoint x="538.1" y="165" />
+              <mxPoint x="575" y="165" />
+              <mxPoint x="575" y="385" />
+              <mxPoint x="142.5" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="sem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="tl2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="480" />
+              <mxPoint x="200" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="sem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ti2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="520" />
+              <mxPoint x="200" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="tl2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="opz">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="450" />
+              <mxPoint x="385" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ti2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="opz">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="550" />
+              <mxPoint x="385" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="opz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="tl3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="480" />
+              <mxPoint x="575" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="opz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ti3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="520" />
+              <mxPoint x="575" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="tl3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="gen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="450" />
+              <mxPoint x="765" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="ti3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="gen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="550" />
+              <mxPoint x="765" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="gen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="sem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="log_sem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="gen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="log_gen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

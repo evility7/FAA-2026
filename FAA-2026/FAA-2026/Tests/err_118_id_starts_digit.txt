@@ -1,3 +1,0 @@
-START;
-    set int 12abc = 5;
-END;

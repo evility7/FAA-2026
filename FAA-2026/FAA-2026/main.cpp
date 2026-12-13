@@ -39,11 +39,11 @@ namespace
     void PrintLtCompare(const std::vector<std::pair<int, std::string>>& before,
         const std::vector<std::pair<int, std::string>>& after)
     {
-        std::cout << "\nТаблица лексем (до и после ОПЗ):\n";
+        std::cout << "\nТаблица лексем (до и после ПОЛИЗ):\n";
         std::cout << std::left
             << std::setw(8) << "Строка"
-            << std::setw(36) << "До ОПЗ"
-            << "После ОПЗ\n";
+            << std::setw(36) << "До ПОЛИЗ"
+            << "После ПОЛИЗ\n";
 
         size_t count = (before.size() > after.size()) ? before.size() : after.size();
         for (size_t i = 0; i < count; i++) {
@@ -136,10 +136,10 @@ int wmain(int argc, wchar_t* argv[])
         in = In::getin(parm.in);
         Log::WriteIn(log, in);
 
-        std::cout << "Этапы трансляции FAA-2026:\n";
+        std::cout << "Трансляция FAA-2026:\n";
 
         Lex::Analyze(in, lex.lextable, lex.idtable);
-        std::cout << "  [1/5] Лексический анализ выполнен.\n";
+        std::cout << "  1. Лексический анализ выполнен\n";
 
         GRB::Greibach grb = GRB::getGreibach();
         MFST::Mfst mfst(lex, grb, parm.show_mfst);
@@ -148,13 +148,14 @@ int wmain(int argc, wchar_t* argv[])
         {
             mfst.savededucation();
             if (parm.show_mfst) {
-                std::cout << "\nДерево разбора MFST:\n";
+                std::cout << "\n--- Дерево разбора MFST: ---\n";
                 mfst.printrules();
+                std::cout << "\n";
             }
-            std::cout << "  [2/5] Синтаксический анализ выполнен.\n";
+            std::cout << "  2. Синтаксический анализ выполнен\n";
 
             Semantic::Analyze(lex);
-            std::cout << "  [3/5] Семантический анализ выполнен.\n";
+            std::cout << "  3. Семантический анализ выполнен\n";
 
             std::vector<std::pair<int, std::string>> lt_before;
             if (parm.show_lt) {
@@ -162,12 +163,12 @@ int wmain(int argc, wchar_t* argv[])
             }
 
             Polish::ProcessAll(lex);
-            std::cout << "  [4/5] Построение обратной польской записи выполнено.\n";
+            std::cout << "  4. Построение ПОЛИЗ выполнено\n";
 
             Log::WriteTables(log, lex.lextable);
             Log::WriteIdTable(log, lex.idtable);
             if (log.stream && log.stream->is_open()) {
-                *log.stream << "---- Дерево разбора MFST ------\n";
+                *log.stream << "--- Дерево разбора MFST ---\n";
                 mfst.printrules(*log.stream);
                 *log.stream << "\n";
             }
@@ -175,24 +176,27 @@ int wmain(int argc, wchar_t* argv[])
             Bytecode::Program prog = CodeGen::Generate(lex);
             std::wstring binPath = std::wstring(parm.out) + L".bin";
             CodeGen::SaveToFile(binPath.c_str(), prog);
-            std::cout << "  [5/5] Генерация байт-кода выполнена.\n";
+            std::cout << "  5. Генерация байт-кода выполнена\n";
 
             Out::WriteDisasm(out, prog);
 
-            if (parm.show_lt) {
-                PrintLtCompare(lt_before, CollectLexLines(lex.lextable));
-            }
-            if (parm.show_it) {
-                PrintIdTable(lex.idtable);
-            }
-            if (parm.show_dis) {
-                std::cout << "\nДизассемблированный листинг байт-кода:\n\n";
-                VM::Disassemble(prog, std::cout);
+            if (parm.show_lt || parm.show_it || parm.show_dis) {
+                std::cout << "\n--- Отладочные протоколы ---\n";
+                if (parm.show_lt) {
+                    PrintLtCompare(lt_before, CollectLexLines(lex.lextable));
+                }
+                if (parm.show_it) {
+                    PrintIdTable(lex.idtable);
+                }
+                if (parm.show_dis) {
+                    std::cout << "\n--- Дизассемблированный листинг байт-кода: ---\n\n";
+                    VM::Disassemble(prog, std::cout);
+                }
             }
 
-            std::cout << "\nРезультат выполнения программы:\n\n";
+            std::cout << "\n--- Выполнение программы ---\n\n";
             VM::RunFile(binPath.c_str());
-            std::cout << "\nВыполнение программы завершено.\n";
+            std::cout << "\n--- Выполнение завершено ---\n";
         }
         else
         {
@@ -220,7 +224,7 @@ int wmain(int argc, wchar_t* argv[])
     }
     catch (Error::ERROR e)
     {
-        std::cout << "\nОшибка трансляции [" << e.id << "]: " << e.message << "\n";
+        std::cout << "\nОшибка трансляции " << e.id << ": " << e.message << "\n";
         if (e.inext.line != -1)
         {
             std::cout << "  Строка: " << e.inext.line << ", позиция: " << e.inext.col << "\n";

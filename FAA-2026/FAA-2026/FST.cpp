@@ -19,10 +19,12 @@ namespace FST {
     NODE::NODE(short n, RELATION rel, ...) {
         n_relation = (n > 0) ? n : 0;
         relations = (n_relation > 0) ? new RELATION[n_relation] : nullptr;
+
         if (n_relation > 0) {
             relations[0] = rel;
             va_list args;
             va_start(args, rel);
+
             for (short i = 1; i < n_relation; i++) {
                 relations[i] = va_arg(args, RELATION);
             }
@@ -30,9 +32,10 @@ namespace FST {
         }
     }
 
-    NODE::NODE(const NODE& other) { // конструктор копирования
+    NODE::NODE(const NODE& other) {
         n_relation = (other.n_relation > 0 && other.relations != nullptr) ? other.n_relation : 0;
         relations = (n_relation > 0) ? new RELATION[n_relation] : nullptr;
+
         if (relations != nullptr && other.relations != nullptr) {
             for (short i = 0; i < n_relation; i++) {
                 relations[i] = other.relations[i];
@@ -41,7 +44,10 @@ namespace FST {
     }
 
     NODE& NODE::operator=(const NODE& other) {
-        if (this == &other) return *this;
+        if (this == &other) {
+            return *this;
+        }
+
         delete[] relations;
         n_relation = (other.n_relation > 0 && other.relations != nullptr) ? other.n_relation : 0;
         relations = (n_relation > 0) ? new RELATION[n_relation] : nullptr;
@@ -75,7 +81,6 @@ namespace FST {
             }
             va_end(args);
         }
-
         for (short i = 0; i < nstates; i++) {
             rstates[i] = -1;
         }
@@ -89,13 +94,20 @@ namespace FST {
         rstates = (nstates > 0 && other.rstates) ? new short[nstates] : nullptr;
 
         for (short i = 0; i < nstates; i++) {
-            if (nodes) nodes[i] = other.nodes[i];
-            if (rstates) rstates[i] = other.rstates[i];
+            if (nodes) {
+                nodes[i] = other.nodes[i];
+            }
+            if (rstates) {
+                rstates[i] = other.rstates[i];
+            }
         }
     }
 
     FST& FST::operator=(const FST& other) {
-        if (this == &other) return *this;
+        if (this == &other) {
+            return *this;
+        }
+
         delete[] nodes;
         delete[] rstates;
 
@@ -106,8 +118,12 @@ namespace FST {
         rstates = (nstates > 0 && other.rstates) ? new short[nstates] : nullptr;
 
         for (short i = 0; i < nstates; i++) {
-            if (nodes) nodes[i] = other.nodes[i];
-            if (rstates) rstates[i] = other.rstates[i];
+            if (nodes) {
+                nodes[i] = other.nodes[i];
+            }
+            if (rstates) {
+                rstates[i] = other.rstates[i];
+            }
         }
         return *this;
     }
@@ -135,6 +151,7 @@ namespace FST {
 
         while (fst.position < str_len) {
             char symbol = fst.string[fst.position];
+
             for (short i = 0; i < fst.nstates; i++) {
                 collection_node[i] = -1;
             }
@@ -359,7 +376,7 @@ namespace FST {
         int allowed_counter = 0;
 
         for (int code = 0; code < 256; ++code) {
-            unsigned char ch = unsigned char(code);
+            unsigned char ch = (unsigned char) code;
 
             if (In::isAllowedInStrLiteral(ch)) {
                 allowed[allowed_counter++] = ch;
