@@ -95,7 +95,7 @@ namespace Lex {
 
         size_t len = std::strlen(token);
         bool is_octal = (len >= 3 &&
-            (token[len - 2] == 'x' || token[len - 2] == 'X') &&
+            (token[len - 2] == 'o' || token[len - 2] == 'O') &&
             token[len - 1] == '0');
 
         char buf[32] = "";

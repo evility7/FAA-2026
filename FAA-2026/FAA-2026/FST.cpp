@@ -363,7 +363,7 @@ namespace FST {
             NODE(10,
                 RELATION('0', 1), RELATION('1', 1), RELATION('2', 1), RELATION('3', 1),
                 RELATION('4', 1), RELATION('5', 1), RELATION('6', 1), RELATION('7', 1),
-                RELATION('x', 2), RELATION('X', 2)),
+                RELATION('o', 2), RELATION('O', 2)),
             NODE(1, RELATION('0', 3)),
             NODE()
         );

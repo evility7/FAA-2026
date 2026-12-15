@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Страница-1" id="AYiOg8JYlwZRsywZwGCy">
-    <mxGraphModel dx="1587" dy="1455" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="757" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -316,7 +316,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e18_2" edge="1" parent="1" source="s18_1" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="s18_2" value="&#39;x&#39;, &#39;X&#39;">
+        <mxCell id="e18_2" edge="1" parent="1" source="s18_1" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="s18_2" value="&#39;o&#39;, &#39;O&#39;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e18_3" edge="1" parent="1" source="s18_2" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="s18_3" value="&#39;0&#39;">

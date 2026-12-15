@@ -174,7 +174,7 @@ int wmain(int argc, wchar_t* argv[])
             }
 
             Bytecode::Program prog = CodeGen::Generate(lex);
-            std::wstring binPath = std::wstring(parm.out) + L".bin";
+            std::wstring binPath = std::wstring(parm.in) + L".bin";
             CodeGen::SaveToFile(binPath.c_str(), prog);
             std::cout << "  5. Генерация байт-кода выполнена\n";
 

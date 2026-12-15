@@ -1,4 +1,4 @@
-** Расчет итоговой стоимости корзины товаров с учетом скидки и промокода **
+** Интерактивная сборка заказа: добавление товаров до условия выхода, расчет скидки и вывод чека **
 
 function int apply_discount(int[] prices, int count, int percent):
     set int i = 0;
@@ -23,26 +23,101 @@ function str get_status(int sum):
 end;
 
 START;
-    set int[3] cart;
-    set int base_fee = 12x0; ** восьмеричное 12 = 10 в десятичной **
-    set cart[0] = pow(3, 3) + base_fee;                      ** 27 + 10 = 37 **
-    set cart[1] = (100 - 20) / 2 + 17 % 5;                   ** 40 + 2 = 42 **
-    set cart[2] = (if (base_fee == 10) then 41 else 30) + -5; ** 41 - 5 = 36 **
+    print 'Условия для статуса заказа:';
+    print 'от 101 - VIP-заказ';
+    print 'до 100 - Обычный заказ';
 
-    print 'Введите размер скидки в процентах: ';
-    set str raw_disc;
-    input raw_disc;
-    set int disc = to_int(raw_disc);
+    set str[5] items;
+    set int[5] cart;
+    set int count = 0;
+    set int raw_sum = 0;
+    set int base_fee = 12o0; ** восьмеричное 12 = 10 в десятичной **
+    set int adding = 1;
 
-    set int final_sum = apply_discount(cart, 3, disc);
+    loop (adding == 1):
+        print 'Введите название товара (или stop для завершения): ';
+        set str name;
+        input name;
+
+        if (name == 'stop'):
+            set adding = 0;
+        else:
+            set int price = 0;
+            set int valid_price = 0;
+            loop (valid_price == 0):
+                print 'Введите цену товара (не отрицательную): ';
+                set str raw_price;
+                input raw_price;
+                set price = to_int(raw_price);
+
+                if (price < 0):
+                    print 'Ошибка: цена не может быть отрицательной.';
+                else:
+                    set valid_price = 1;
+                end;
+            end;
+
+            set items[count] = name;
+            set cart[count] = price;
+            set raw_sum = raw_sum + price;
+            set count = count + 1;
+
+            print 'Взятый товар: ';
+            print name;
+            print 'Текущая сумма: ';
+            print to_str(raw_sum);
+
+            if (count == 5):
+                print 'Достигнут лимит корзины (5 товаров).';
+                set adding = 0;
+            end;
+        end;
+    end;
+
+    print 'Взятые товары:';
+    set int idx = 0;
+    loop (idx < count):
+        print items[idx];
+        print to_str(cart[idx]);
+        set idx = idx + 1;
+    end;
+
+    print 'Стоимость до скидки: ';
+    print to_str(raw_sum);
+
+    set int disc = 0;
+    set int valid_disc = 0;
+    loop (valid_disc == 0):
+        print 'Введите размер скидки в процентах (от 0 до 100): ';
+        set str raw_disc;
+        input raw_disc;
+        set disc = to_int(raw_disc);
+
+        if (disc < 0):
+            print 'Ошибка: скидка должна быть от 0 до 100.';
+        else:
+            if (disc > 100):
+                print 'Ошибка: скидка должна быть от 0 до 100.';
+            else:
+                set valid_disc = 1;
+            end;
+        end;
+    end;
+
+    set int final_sum = apply_discount(cart, count, disc);
+    set int discount_amount = raw_sum - final_sum;
     get_status(final_sum); ** вызов функции как инструкции (OP_POP) **
 
     set str status = get_status(final_sum);
-    print 'Итого к оплате: ';
+    print 'Размер скидки: ';
+    print to_str(discount_amount);
+    print 'Стоимость после скидки: ';
     print to_str(final_sum);
+    print 'Статус заказа: ';
+    print status;
 
-    if (status != 'Обычный заказ'):
-        print status;
+    if (status == 'VIP-заказ'):
+        print 'Бесплатная доставка и подарок к заказу';
     else:
         print 'Бесплатная доставка недоступна';
     end;

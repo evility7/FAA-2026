@@ -1,5 +1,5 @@
 Дизассемблированный листинг байт-кода:
-main: ip=194 locals=6
+main: ip=194 locals=17
 func 0: ip=0 params=3 locals=6
 func 1: ip=124 params=1 locals=2
 constants:
@@ -12,19 +12,28 @@ constants:
   [6] 'VIP-заказ'
   [7] 8
   [8] 'Обычный заказ сделан'
-  [9] 3
-  [10] 20
-  [11] 2
-  [12] 17
-  [13] 5
-  [14] 41
-  [15] 30
-  [16] 'Введите размер скидки в процентах: '
-  [17] 'Итого к оплате: '
-  [18] 'Обычный заказ'
-  [19] 'Бесплатная доставка недоступна'
-  [20] 0
-  [21] ''
+  [9] 'Условия для статуса заказа:'
+  [10] 'от 101 - VIP-заказ'
+  [11] 'до 100 - Обычный заказ'
+  [12] 5
+  [13] 'Введите название товара (или stop для завершения): '
+  [14] 'stop'
+  [15] 'Введите цену товара (не отрицательную): '
+  [16] 'Ошибка: цена не может быть отрицательной.'
+  [17] 'Взятый товар: '
+  [18] 'Текущая сумма: '
+  [19] 'Достигнут лимит корзины (5 товаров).'
+  [20] 'Взятые товары:'
+  [21] 'Стоимость до скидки: '
+  [22] 'Введите размер скидки в процентах (от 0 до 100): '
+  [23] 'Ошибка: скидка должна быть от 0 до 100.'
+  [24] 'Размер скидки: '
+  [25] 'Стоимость после скидки: '
+  [26] 'Статус заказа: '
+  [27] 'Бесплатная доставка и подарок к заказу'
+  [28] 'Бесплатная доставка недоступна'
+  [29] 0
+  [30] ''
 code:
     0: PUSH_CONST 0
     3: STORE_LOCAL 3
@@ -72,7 +81,7 @@ code:
   111: JMP 12
   116: LOAD_LOCAL 4
   119: RET
-  120: PUSH_CONST 20
+  120: PUSH_CONST 29
   123: RET
   124: PUSH_CONST 4
   127: PUSH_CONST 0
@@ -96,75 +105,197 @@ code:
   183: STORE_LOCAL 1
   186: LOAD_LOCAL 1
   189: RET
-  190: PUSH_CONST 21
+  190: PUSH_CONST 30
   193: RET
-  194: ALLOC_ARR slot=0, size=3, type=1
-  200: PUSH_CONST 2
-  203: STORE_LOCAL 1
-  206: LOAD_LOCAL 0
-  209: PUSH_CONST 0
-  212: PUSH_CONST 9
-  215: PUSH_CONST 9
-  218: CALL_BUILTIN 3, 2
-  221: LOAD_LOCAL 1
-  224: ADD
-  225: STORE_ARR
-  226: LOAD_LOCAL 0
-  229: PUSH_CONST 3
-  232: PUSH_CONST 1
-  235: PUSH_CONST 10
-  238: SUB
-  239: PUSH_CONST 11
-  242: DIV
-  243: PUSH_CONST 12
-  246: PUSH_CONST 13
-  249: MOD
-  250: ADD
-  251: STORE_ARR
-  252: LOAD_LOCAL 0
-  255: PUSH_CONST 11
-  258: LOAD_LOCAL 1
-  261: PUSH_CONST 2
-  264: EQ
-  265: JZ 278
+  194: PUSH_CONST 9
+  197: PRINT
+  198: PUSH_CONST 10
+  201: PRINT
+  202: PUSH_CONST 11
+  205: PRINT
+  206: ALLOC_ARR slot=0, size=5, type=2
+  212: ALLOC_ARR slot=1, size=5, type=1
+  218: PUSH_CONST 0
+  221: STORE_LOCAL 2
+  224: PUSH_CONST 0
+  227: STORE_LOCAL 3
+  230: PUSH_CONST 2
+  233: STORE_LOCAL 4
+  236: PUSH_CONST 3
+  239: STORE_LOCAL 5
+  242: LOAD_LOCAL 5
+  245: PUSH_CONST 3
+  248: EQ
+  249: JZ 454
+  254: PUSH_CONST 13
+  257: PRINT
+  258: PUSH_CONST 30
+  261: STORE_LOCAL 6
+  264: INPUT 6
+  267: LOAD_LOCAL 6
   270: PUSH_CONST 14
-  273: JMP 281
-  278: PUSH_CONST 15
-  281: PUSH_CONST 13
-  284: NEG
-  285: ADD
-  286: STORE_ARR
-  287: PUSH_CONST 16
-  290: PRINT
-  291: PUSH_CONST 21
-  294: STORE_LOCAL 2
-  297: INPUT 2
-  300: LOAD_LOCAL 2
-  303: CALL_BUILTIN 1, 1
-  306: STORE_LOCAL 3
-  309: LOAD_LOCAL 0
-  312: PUSH_CONST 9
-  315: LOAD_LOCAL 3
-  318: CALL 0, 3
-  322: STORE_LOCAL 4
-  325: LOAD_LOCAL 4
-  328: CALL 1, 1
-  332: POP
-  333: LOAD_LOCAL 4
-  336: CALL 1, 1
-  340: STORE_LOCAL 5
-  343: PUSH_CONST 17
-  346: PRINT
-  347: LOAD_LOCAL 4
-  350: CALL_BUILTIN 2, 1
-  353: PRINT
-  354: LOAD_LOCAL 5
-  357: PUSH_CONST 18
-  360: NEQ
-  361: JZ 375
-  366: LOAD_LOCAL 5
-  369: PRINT
-  370: JMP 379
-  375: PUSH_CONST 19
-  378: PRINT
-  379: HALT
+  273: EQ
+  274: JZ 290
+  279: PUSH_CONST 0
+  282: STORE_LOCAL 5
+  285: JMP 449
+  290: PUSH_CONST 0
+  293: STORE_LOCAL 7
+  296: PUSH_CONST 0
+  299: STORE_LOCAL 8
+  302: LOAD_LOCAL 8
+  305: PUSH_CONST 0
+  308: EQ
+  309: JZ 368
+  314: PUSH_CONST 15
+  317: PRINT
+  318: PUSH_CONST 30
+  321: STORE_LOCAL 9
+  324: INPUT 9
+  327: LOAD_LOCAL 9
+  330: CALL_BUILTIN 1, 1
+  333: STORE_LOCAL 7
+  336: LOAD_LOCAL 7
+  339: PUSH_CONST 0
+  342: LT
+  343: JZ 357
+  348: PUSH_CONST 16
+  351: PRINT
+  352: JMP 363
+  357: PUSH_CONST 3
+  360: STORE_LOCAL 8
+  363: JMP 302
+  368: LOAD_LOCAL 0
+  371: LOAD_LOCAL 2
+  374: LOAD_LOCAL 6
+  377: STORE_ARR
+  378: LOAD_LOCAL 1
+  381: LOAD_LOCAL 2
+  384: LOAD_LOCAL 7
+  387: STORE_ARR
+  388: LOAD_LOCAL 3
+  391: LOAD_LOCAL 7
+  394: ADD
+  395: STORE_LOCAL 3
+  398: LOAD_LOCAL 2
+  401: PUSH_CONST 3
+  404: ADD
+  405: STORE_LOCAL 2
+  408: PUSH_CONST 17
+  411: PRINT
+  412: LOAD_LOCAL 6
+  415: PRINT
+  416: PUSH_CONST 18
+  419: PRINT
+  420: LOAD_LOCAL 3
+  423: CALL_BUILTIN 2, 1
+  426: PRINT
+  427: LOAD_LOCAL 2
+  430: PUSH_CONST 12
+  433: EQ
+  434: JZ 449
+  439: PUSH_CONST 19
+  442: PRINT
+  443: PUSH_CONST 0
+  446: STORE_LOCAL 5
+  449: JMP 242
+  454: PUSH_CONST 20
+  457: PRINT
+  458: PUSH_CONST 0
+  461: STORE_LOCAL 10
+  464: LOAD_LOCAL 10
+  467: LOAD_LOCAL 2
+  470: LT
+  471: JZ 510
+  476: LOAD_LOCAL 0
+  479: LOAD_LOCAL 10
+  482: LOAD_ARR
+  483: PRINT
+  484: LOAD_LOCAL 1
+  487: LOAD_LOCAL 10
+  490: LOAD_ARR
+  491: CALL_BUILTIN 2, 1
+  494: PRINT
+  495: LOAD_LOCAL 10
+  498: PUSH_CONST 3
+  501: ADD
+  502: STORE_LOCAL 10
+  505: JMP 464
+  510: PUSH_CONST 21
+  513: PRINT
+  514: LOAD_LOCAL 3
+  517: CALL_BUILTIN 2, 1
+  520: PRINT
+  521: PUSH_CONST 0
+  524: STORE_LOCAL 11
+  527: PUSH_CONST 0
+  530: STORE_LOCAL 12
+  533: LOAD_LOCAL 12
+  536: PUSH_CONST 0
+  539: EQ
+  540: JZ 620
+  545: PUSH_CONST 22
+  548: PRINT
+  549: PUSH_CONST 30
+  552: STORE_LOCAL 13
+  555: INPUT 13
+  558: LOAD_LOCAL 13
+  561: CALL_BUILTIN 1, 1
+  564: STORE_LOCAL 11
+  567: LOAD_LOCAL 11
+  570: PUSH_CONST 0
+  573: LT
+  574: JZ 588
+  579: PUSH_CONST 23
+  582: PRINT
+  583: JMP 615
+  588: LOAD_LOCAL 11
+  591: PUSH_CONST 1
+  594: GT
+  595: JZ 609
+  600: PUSH_CONST 23
+  603: PRINT
+  604: JMP 615
+  609: PUSH_CONST 3
+  612: STORE_LOCAL 12
+  615: JMP 533
+  620: LOAD_LOCAL 1
+  623: LOAD_LOCAL 2
+  626: LOAD_LOCAL 11
+  629: CALL 0, 3
+  633: STORE_LOCAL 14
+  636: LOAD_LOCAL 3
+  639: LOAD_LOCAL 14
+  642: SUB
+  643: STORE_LOCAL 15
+  646: LOAD_LOCAL 14
+  649: CALL 1, 1
+  653: POP
+  654: LOAD_LOCAL 14
+  657: CALL 1, 1
+  661: STORE_LOCAL 16
+  664: PUSH_CONST 24
+  667: PRINT
+  668: LOAD_LOCAL 15
+  671: CALL_BUILTIN 2, 1
+  674: PRINT
+  675: PUSH_CONST 25
+  678: PRINT
+  679: LOAD_LOCAL 14
+  682: CALL_BUILTIN 2, 1
+  685: PRINT
+  686: PUSH_CONST 26
+  689: PRINT
+  690: LOAD_LOCAL 16
+  693: PRINT
+  694: LOAD_LOCAL 16
+  697: PUSH_CONST 6
+  700: EQ
+  701: JZ 715
+  706: PUSH_CONST 27
+  709: PRINT
+  710: JMP 719
+  715: PUSH_CONST 28
+  718: PRINT
+  719: HALT
+Ошибка 407: Недопустимое значение аргумента стандартной функции, строка -1, позиция -1

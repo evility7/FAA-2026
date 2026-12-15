@@ -24,7 +24,7 @@ end;
 
 START;
     set int[200] cart;
-    set int base_fee = 12x0; ** восьмеричное 12 = 10 в десятичной **
+    set int base_fee = 12o0; ** восьмеричное 12 = 10 в десятичной **
     set cart[0] = pow(3, 3) + base_fee;                      ** 27 + 10 = 37 **
     set cart[1] = (100 - 20) / 2 + 17 % 5;                   ** 40 + 2 = 42 **
     set cart[2] = (if (base_fee == 10) then 41 else 30) + -5; ** 41 - 5 = 36 **

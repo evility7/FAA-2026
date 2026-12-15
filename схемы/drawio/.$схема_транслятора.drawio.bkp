@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Страница-1" id="tGLZdPlIBhtQICSE0lpi">
-    <mxGraphModel dx="1142" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1141" dy="775" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -37,10 +37,10 @@
         <mxCell id="ti2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
           <mxGeometry height="60" width="130" x="225" y="520" as="geometry" />
         </mxCell>
-        <mxCell id="opz" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Преобразователь&#xa;в ОПЗ" vertex="1">
+        <mxCell id="opz" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Преобразователь&lt;br&gt;в ПОЛИЗ" vertex="1">
           <mxGeometry height="80" width="130" x="415" y="460" as="geometry" />
         </mxCell>
-        <mxCell id="tl3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица лексем&#xa;(ОПЗ)" vertex="1">
+        <mxCell id="tl3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица лексем&lt;br&gt;(ПОЛИЗ)" vertex="1">
           <mxGeometry height="60" width="130" x="605" y="420" as="geometry" />
         </mxCell>
         <mxCell id="ti3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=14;" value="Таблица&#xa;идентификаторов" vertex="1">
