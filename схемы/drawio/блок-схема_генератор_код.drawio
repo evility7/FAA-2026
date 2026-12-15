@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Страница-1" id="jhukJEOih3t96BiyHuRp">
-    <mxGraphModel dx="1227" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1174" dy="797" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -16,7 +16,7 @@
         <mxCell id="loop_cond" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=14;" value="i &lt; lextable.size" vertex="1">
           <mxGeometry height="75" width="220" x="304" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="dispatch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=14;" value="Анализ текущей лексемы: трансляция заголовка&#xa;функции, блока START/END, управляющей&#xa;конструкции или выражения в ОПЗ&#xa;(EmitRpnUntil, PatchJump)" vertex="1">
+        <mxCell id="dispatch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=14;" value="Анализ текущей лексемы: трансляция заголовка&lt;br&gt;функции, блока START/END, управляющей&lt;br&gt;конструкции или выражения в ПОЛИЗ&lt;br&gt;(EmitRpnUntil, PatchJump)" vertex="1">
           <mxGeometry height="85" width="320" x="254" y="410" as="geometry" />
         </mxCell>
         <mxCell id="inc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=14;" value="Переход к следующей лексеме (i)" vertex="1">

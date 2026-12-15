@@ -211,7 +211,7 @@ namespace MFST {
                     if ((nrulechain = rule.getNextChain(lenta[lenta_position], chain, nrulechain)) >= 0) {
                         MFST_TRACE1
 
-                            savestate();
+                        savestate();
                         st.pop();
                         push_chain(chain);
                         result = NS_OK;
@@ -222,7 +222,7 @@ namespace MFST {
                     else {
                         MFST_TRACE4("TNS_NORULECHAIN/NS_NORULE")
 
-                            savediagnosis(NS_NORULECHAIN);
+                        savediagnosis(NS_NORULECHAIN);
                         result = reststate() ? NS_NORULECHAIN : NS_NORULE;
                     }
                 }
@@ -241,7 +241,7 @@ namespace MFST {
             else {
                 MFST_TRACE4("TS_NOK/NS_NORULECHAIN")
 
-                    savediagnosis(TS_NOK);
+                savediagnosis(TS_NOK);
                 result = reststate() ? TS_NOK : NS_NORULECHAIN;
             }
         }

@@ -427,6 +427,7 @@ namespace CodeGen {
             throw ERROR_THROW_IN(408, pos < ctx.lex->lextable.size ? ctx.lex->lextable.table[pos].sn : 0, 0); // Ошибка 408: Ошибка генерации целевого кода: неподдерживаемая операция
         }
     }
+
     Bytecode::Program Generate(Lex::Lex& lex) {
         GenContext ctx;
         ctx.lex = &lex;

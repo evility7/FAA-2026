@@ -73,7 +73,7 @@ namespace VM {
 
     std::string ReadBytes(ReaderState& r, size_t n) {
         NeedBytes(r, n);
-        std::string s(reinterpret_cast<const char*>(&r.data[r.pos]), n);
+        std::string s((const char*)(&r.data[r.pos]), n);
         r.pos += n;
 
         return s;
@@ -764,7 +764,7 @@ namespace VM {
         std::vector<uint8_t> image((size_t)(size));
 
         if (size > 0) {
-            f.read(reinterpret_cast<char*>(image.data()), size);
+            f.read((char*)(image.data()), size);
         }
 
         return Load(image);

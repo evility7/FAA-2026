@@ -11,13 +11,13 @@ namespace GRB
 
 	Greibach greibach(NS('S'), TS('$'),	// стартовый символ, дно стека
 		11,
-		Rule(NS('S'), GRB_ERROR_SERIES + 0,	// 200: Неверная структура программы
+		Rule(NS('S'), GRB_ERROR_SERIES + 0,	// 200: Неверная структура программы: ожидаются объявления function и блок START; ... END;
 			3,	// S -> fTS | a;Bb; | a;b;
 			Rule::Chain(3, TS('f'), NS('T'), NS('S')),
 			Rule::Chain(5, TS('a'), TS(';'), NS('B'), TS('b'), TS(';')),
 			Rule::Chain(4, TS('a'), TS(';'), TS('b'), TS(';'))
 		),
-		Rule(NS('B'), GRB_ERROR_SERIES + 1,	// 201: Ошибочный оператор в блоке инструкций
+		Rule(NS('B'), GRB_ERROR_SERIES + 1,	// 201: Некорректная инструкция в теле программы, функции или управляющей конструкции
 			18,  // B -> sDB | sD | wLB | wL | u(EcE)hAeA;B | u(EcE)hAeA; | uIB | uI | pE;B | pE; | qi;B | qi; | rE;B | rE; | i(W);B | i(W); | i();B | i();
 			Rule::Chain(3, TS('s'), NS('D'), NS('B')),
 			Rule::Chain(2, TS('s'), NS('D')),
@@ -38,7 +38,7 @@ namespace GRB
 			Rule::Chain(5, TS('i'), TS('('), TS(')'), TS(';'), NS('B')),
 			Rule::Chain(4, TS('i'), TS('('), TS(')'), TS(';'))
 		),
-		Rule(NS('A'), GRB_ERROR_SERIES + 5,	// 205: Некорректное действие в ветке then/else
+		Rule(NS('A'), GRB_ERROR_SERIES + 5,	// 205: Некорректный синтаксис условного оператора if
 			7,	// A -> si[E]=E | si=E | pE | qi | rE | i(W) | i()
 			Rule::Chain(7, TS('s'), TS('i'), TS('['), NS('E'), TS(']'), TS('='), NS('E')),
 			Rule::Chain(4, TS('s'), TS('i'), TS('='), NS('E')),
@@ -48,7 +48,7 @@ namespace GRB
 			Rule::Chain(4, TS('i'), TS('('), NS('W'), TS(')')),
 			Rule::Chain(3, TS('i'), TS('('), TS(')'))
 		),
-		Rule(NS('D'), GRB_ERROR_SERIES + 2,	// 202: Ошибка в инструкции объявления или присваивания set
+		Rule(NS('D'), GRB_ERROR_SERIES + 2,	// 202: Некорректный синтаксис инструкции объявления или присваивания set
 			5,	// D -> t[l]i; | ti=E; | ti; | i[E]=E; | i=E;
 			Rule::Chain(6, TS('t'), TS('['), TS('l'), TS(']'), TS('i'), TS(';')),
 			Rule::Chain(5, TS('t'), TS('i'), TS('='), NS('E'), TS(';')),
@@ -63,12 +63,12 @@ namespace GRB
 			Rule::Chain(8, TS('t'), TS('i'), TS('('), NS('P'), TS(')'), TS(':'), TS('n'), TS(';')),
 			Rule::Chain(7, TS('t'), TS('i'), TS('('), TS(')'), TS(':'), TS('n'), TS(';'))
 		),
-		Rule(NS('L'), GRB_ERROR_SERIES + 4,	// 204: Некорректный цикл loop
+		Rule(NS('L'), GRB_ERROR_SERIES + 4,	// 204: Некорректный синтаксис цикла
 			2,	// L -> (EcE):Bn; | (EcE):n;
 			Rule::Chain(9, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), NS('B'), TS('n'), TS(';')),
 			Rule::Chain(8, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), TS('n'), TS(';'))
 		),
-		Rule(NS('I'), GRB_ERROR_SERIES + 5,	// 205: Некорректный условный оператор if
+		Rule(NS('I'), GRB_ERROR_SERIES + 5,	// 205: Некорректный синтаксис условного оператора if
 			6,	// I -> (EcE):Be:Bn; | (EcE):e:Bn; | (EcE):Be:n; | (EcE):e:n; | (EcE):Bn; | (EcE):n;
 			Rule::Chain(12, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), NS('B'), TS('e'), TS(':'), NS('B'), TS('n'), TS(';')),
 			Rule::Chain(11, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), TS('e'), TS(':'), NS('B'), TS('n'), TS(';')),
@@ -77,7 +77,7 @@ namespace GRB
 			Rule::Chain(9, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), NS('B'), TS('n'), TS(';')),
 			Rule::Chain(8, TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS(':'), TS('n'), TS(';'))
 		),
-		Rule(NS('E'), GRB_ERROR_SERIES + 6,	// 206: Ошибка в выражении
+		Rule(NS('E'), GRB_ERROR_SERIES + 6,	// 206: Синтаксическая ошибка в выражении
 			19,	// E -> u(EcE)hEeE | i(W)M | i(W) | i()M | i() | i[E]M | i[E] | iM | i | lM | l | (E)M | (E) | -iM | -i | -lM | -l | -(E)M | -(E)
 			Rule::Chain(10, TS('u'), TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS('h'), NS('E'), TS('e'), NS('E')),
 			Rule::Chain(5, TS('i'), TS('('), NS('W'), TS(')'), NS('M')),
@@ -99,21 +99,21 @@ namespace GRB
 			Rule::Chain(5, TS('-'), TS('('), NS('E'), TS(')'), NS('M')),
 			Rule::Chain(4, TS('-'), TS('('), NS('E'), TS(')'))
 		),
-		Rule(NS('M'), GRB_ERROR_SERIES + 6,	// 206: Ошибка в выражении
+		Rule(NS('M'), GRB_ERROR_SERIES + 6,	// 206: Синтаксическая ошибка в выражении
 			4,	// M -> vEM | vE | -EM | -E
 			Rule::Chain(3, TS('v'), NS('E'), NS('M')),
 			Rule::Chain(2, TS('v'), NS('E')),
 			Rule::Chain(3, TS('-'), NS('E'), NS('M')),
 			Rule::Chain(2, TS('-'), NS('E'))
 		),
-		Rule(NS('P'), GRB_ERROR_SERIES + 7,	// 207: Ошибка в параметрах объявления функции
+		Rule(NS('P'), GRB_ERROR_SERIES + 7,	// 207: Некорректный список параметров при объявлении функции
 			4,	// P -> t[]i,P | t[]i | ti,P | ti
 			Rule::Chain(6, TS('t'), TS('['), TS(']'), TS('i'), TS(','), NS('P')),
 			Rule::Chain(4, TS('t'), TS('['), TS(']'), TS('i')),
 			Rule::Chain(4, TS('t'), TS('i'), TS(','), NS('P')),
 			Rule::Chain(2, TS('t'), TS('i'))
 		),
-		Rule(NS('W'), GRB_ERROR_SERIES + 8,	// 208: Ошибка в аргументах вызываемой функции
+		Rule(NS('W'), GRB_ERROR_SERIES + 8,	// 208: Некорректный список аргументов при вызове функции
 			38,
 			Rule::Chain(12, TS('u'), TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS('h'), NS('E'), TS('e'), NS('E'), TS(','), NS('W')),
 			Rule::Chain(10, TS('u'), TS('('), NS('E'), TS('c'), NS('E'), TS(')'), TS('h'), NS('E'), TS('e'), NS('E')),

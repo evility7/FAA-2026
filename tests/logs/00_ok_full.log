@@ -1,56 +1,56 @@
----- Протокол ------ 14.12.2026 02:03:57 -----
+---- Протокол ------ 15.12.2026 04:28:14 -----
 ---- Параметры ------
 -log: logs\00_ok_full.log
 -out: out\00_ok_full.out
 -in:  00_ok_full.txt
 
 ---- Исходные данные ------
-Всего символов : 1334
-Всего строк    : 45
+Всего символов : 1525
+Всего строк    : 50
 Пропущено      : 0
 
 ---- Таблица лексем (после ОПЗ) ------
-  2: fti(t[]i,ti,ti):
-  3: sti=l;
+  3: fti(t[]i,ti,ti):
   4: sti=l;
-  5: wiic:##
-  6: sti=ii]ii]ivlv-;####
-  7: uilc:##
-  8: si[i]=l;
-  9: e:
- 10: si[i]=i;
- 11: n;
- 12: si=iii]v;#
- 13: si=ilv;
- 14: n;
- 15: ri;
- 16: n;
- 18: fti(ti):
- 19: sti=lll@3i;###
- 20: ilc?si=lll@3i:si=lll@3i!;########
- 21: ri;
- 22: n;
- 24: a;
- 25: st[l]i;
- 26: sti=l;
- 27: si[l]=ll@2iiv;##
- 28: si[l]=ll-lvllvv;##
- 29: si[l]=ilc?l:l!l-v;####
- 30: pl;
- 31: sti;
- 32: qi;
- 33: sti=i@1i;#
- 34: sti=ili@3i;###
- 35: i@1i;#
- 36: sti=i@1i;#
- 37: pl;
- 38: pi@1i;#
- 39: uilc:##
- 40: pi;
- 41: e:
- 42: pl;
- 43: n;
- 44: b;
+  5: sti=l;
+  6: wiic:##
+  7: sti=ii]ii]ivlv-;####
+  8: uilc:##
+  9: si[i]=l;
+ 10: e:
+ 11: si[i]=i;
+ 12: n;
+ 13: si=iii]v;#
+ 14: si=ilv;
+ 15: n;
+ 16: ri;
+ 17: n;
+ 19: fti(ti):
+ 20: sti=lll@3i;###
+ 21: ilc?si=lll@3i:si=lll@3i!;########
+ 22: ri;
+ 23: n;
+ 25: a;
+ 26: st[l]i;
+ 27: sti=l;
+ 28: si[l]=ll@2iiv;##
+ 29: si[l]=ll-lvllvv;##
+ 30: si[l]=ilc?l:l!l-v;####
+ 32: pl;
+ 33: sti;
+ 34: qi;
+ 35: sti=i@1i;#
+ 37: sti=ili@3i;###
+ 38: i@1i;#
+ 40: sti=i@1i;#
+ 41: pl;
+ 42: pi@1i;#
+ 44: uilc:##
+ 45: pi;
+ 46: e:
+ 47: pl;
+ 48: n;
+ 49: b;
 
 ---- Таблица идентификаторов ------
 №    Идентификатор     Тип       Вид       Область   Индекс ТЛ   Значение
@@ -73,26 +73,26 @@
 16   12                INT       LIT       0         124         12
 17   L18               STR       LIT       0         139         "VIP-заказ"
 18   8                 INT       LIT       0         143         8
-19   L20               STR       LIT       0         151         "Обычный заказ"
-20   6                 INT       LIT       0         155         6
-21   3                 INT       LIT       0         168         3
-22   cart              INT       VAR       6         170         [3]
-23   base_fee          INT       VAR       6         174         0
-24   pow               INT       FUNC      0         184         -
-25   20                INT       LIT       0         202         20
-26   2                 INT       LIT       0         205         2
-27   17                INT       LIT       0         207         17
-28   5                 INT       LIT       0         209         5
-29   41                INT       LIT       0         225         41
-30   30                INT       LIT       0         227         30
-31   L32               STR       LIT       0         234         "Введите размер скидки в процентах: "
-32   raw_disc          STR       VAR       6         238         ''
-33   disc              INT       VAR       6         245         0
-34   to_int            INT       FUNC      0         247         -
-35   final_sum         INT       VAR       6         254         0
-36   status            STR       VAR       6         272         ''
-37   L38               STR       LIT       0         280         "Итого к оплате: "
-38   to_str            STR       FUNC      0         283         -
+19   L20               STR       LIT       0         151         "Обычный заказ сделан"
+20   3                 INT       LIT       0         168         3
+21   cart              INT       VAR       6         170         [3]
+22   base_fee          INT       VAR       6         174         0
+23   pow               INT       FUNC      0         184         -
+24   20                INT       LIT       0         202         20
+25   2                 INT       LIT       0         205         2
+26   17                INT       LIT       0         207         17
+27   5                 INT       LIT       0         209         5
+28   41                INT       LIT       0         225         41
+29   30                INT       LIT       0         227         30
+30   L31               STR       LIT       0         234         "Введите размер скидки в процентах: "
+31   raw_disc          STR       VAR       6         238         ''
+32   disc              INT       VAR       6         245         0
+33   to_int            INT       FUNC      0         247         -
+34   final_sum         INT       VAR       6         254         0
+35   status            STR       VAR       6         272         ''
+36   L37               STR       LIT       0         280         "Итого к оплате: "
+37   to_str            STR       FUNC      0         283         -
+38   L39               STR       LIT       0         292         "Обычный заказ"
 39   L40               STR       LIT       0         301         "Бесплатная доставка недоступна"
 
 --- Дерево разбора MFST ---

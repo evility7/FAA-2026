@@ -343,8 +343,6 @@ namespace FST {
         );
     }
 
-    // Литералы и идентификаторы
-
     FST getFstDecLiteral(const char* str) {
         return FST(str, 2,
             NODE(10,

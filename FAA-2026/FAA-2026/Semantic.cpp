@@ -291,6 +291,7 @@ namespace Semantic {
 
         return left_type;
     }
+
     void HandleFunction(SemanticContext& ctx, int& i, int line) {
         int func_it_idx = DeclareIdentifier(ctx, i + 2, 0);
         IT::IDDATATYPE ret_base_type = ctx.lex->idtable.table[func_it_idx].iddatatype;

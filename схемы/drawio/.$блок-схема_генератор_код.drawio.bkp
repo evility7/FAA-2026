@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Страница-1" id="jhukJEOih3t96BiyHuRp">
-    <mxGraphModel dx="964" dy="655" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1227" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -48,17 +48,19 @@
         <mxCell id="e4" edge="1" parent="1" source="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=classic;endFill=1;" target="inc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_back" edge="1" parent="1" source="inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="loop_cond">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="e_back" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" x="-0.2234" as="geometry">
             <Array as="points">
-              <mxPoint x="414" y="590" />
-              <mxPoint x="210" y="590" />
-              <mxPoint x="210" y="338" />
+              <mxPoint x="418" y="590" />
+              <mxPoint x="214" y="590" />
+              <mxPoint x="214" y="280" />
             </Array>
+            <mxPoint x="417.9999999999998" y="570.0000000000002" as="sourcePoint" />
+            <mxPoint x="414" y="280" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e_no" edge="1" parent="1" source="loop_cond" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#ffffff;" target="check_blocks" value="Нет">
-          <mxGeometry relative="1" x="-0.85" y="15" as="geometry">
+          <mxGeometry relative="1" x="-0.9103" y="18" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
               <mxPoint x="620" y="338" />

@@ -70,7 +70,10 @@ namespace Polish {
             return false;
         }
 
-        if (lextable.table[start_pos].lexema[0] == LEX_SET) {
+        char first = lextable.table[start_pos].lexema[0];
+
+        switch (first) {
+        case LEX_SET: {
             int p = start_pos;
             out.push_back(lextable.table[p++]); // 's'
 
@@ -101,15 +104,14 @@ namespace Polish {
             return BuildPolishNotation(p, stop_lexema, lextable, idtable, out, out_end_pos);
         }
 
-        char first = lextable.table[start_pos].lexema[0];
-
-        if (first == LEX_PRINT || first == LEX_RETURN) {
+        case LEX_PRINT:
+        case LEX_RETURN: {
             out.push_back(lextable.table[start_pos]); // 'p' / 'r'
 
             return BuildPolishNotation(start_pos + 1, stop_lexema, lextable, idtable, out, out_end_pos);
         }
 
-        if (first == LEX_INPUT) {
+        case LEX_INPUT: {
             if (start_pos + 1 >= lextable.size) {
                 return false;
             }
@@ -121,7 +123,10 @@ namespace Polish {
             return true;
         }
 
-        return BuildPolishNotation(start_pos, stop_lexema, lextable, idtable, out, out_end_pos);
+        default: {
+            return BuildPolishNotation(start_pos, stop_lexema, lextable, idtable, out, out_end_pos);
+        }
+        }
     }
 
     bool BuildPolishNotation(int start_pos, char stop_lexema, LT::LexTable& lextable, IT::IdTable& idtable,
@@ -243,7 +248,7 @@ namespace Polish {
                 }
 
                 if (st.empty()) {
-                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ОПЗ: нарушен баланс скобок или аргументов функции
+                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ПОЛИЗ: нарушен баланс скобок или аргументов функции
                 }
 
                 st.pop();
@@ -256,7 +261,7 @@ namespace Polish {
                             f_st.top().arg_count++;
                         }
 
-                        LT::Entry func_param('@', lex_row.sn, LT_TI_NULLIDX, static_cast<unsigned char>(f_st.top().arg_count));
+                        LT::Entry func_param('@', lex_row.sn, LT_TI_NULLIDX, (unsigned char)(f_st.top().arg_count));
                         out.push_back(func_param);
                         out.push_back(f_st.top().func_entry);
                         f_st.pop();
@@ -289,7 +294,7 @@ namespace Polish {
                 }
 
                 if (st.empty()) {
-                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ОПЗ: нарушен баланс скобок или аргументов функции
+                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ПОЛИЗ: нарушен баланс скобок или аргументов функции
                 }
 
                 st.pop();
@@ -307,7 +312,7 @@ namespace Polish {
                 }
 
                 if (st.empty() || f_st.empty()) {
-                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ОПЗ: нарушен баланс скобок или аргументов функции
+                    throw ERROR_THROW_IN(413, lex_row.sn, 0); // Ошибка 413: Ошибка построения ПОЛИЗ: нарушен баланс скобок или аргументов функции
                 }
 
                 if (f_st.top().depth == 1) {
@@ -363,12 +368,12 @@ namespace Polish {
 
         if (pos >= lextable.size || !f_st.empty()) {
             int err_line = (pos < lextable.size) ? lextable.table[pos].sn : lextable.table[start_pos].sn;
-            throw ERROR_THROW_IN(413, err_line, 0); // Ошибка 413: Ошибка построения ОПЗ: нарушен баланс скобок или аргументов функции
+            throw ERROR_THROW_IN(413, err_line, 0); // Ошибка 413: Ошибка построения ПОЛИЗ: нарушен баланс скобок или аргументов функции
         }
 
         while (!st.empty()) {
             if (st.top().lexema[0] == LEX_LEFTHESIS || st.top().lexema[0] == LEX_LEFTBRACKET) {
-                throw ERROR_THROW_IN(413, st.top().sn, 0); // Ошибка 413: Ошибка построения ОПЗ: нарушен баланс скобок или аргументов функции
+                throw ERROR_THROW_IN(413, st.top().sn, 0); // Ошибка 413: Ошибка построения ПОЛИЗ: нарушен баланс скобок или аргументов функции
             }
 
             out.push_back(st.top());
@@ -440,9 +445,22 @@ namespace Polish {
                 break;
             }
 
-            case LEX_LOOP:
+            case LEX_LOOP: {
+                std::vector<LT::Entry> out;
+                int end_pos = i + 1;
+
+                if (!BuildPolishNotation(i + 1, LEX_COLON, lex.lextable, lex.idtable, out, end_pos)) {
+                    throw ERROR_THROW_IN(412, line, 0); // Ошибка 412: Ошибка построения ОПЗ: некорректное условие в операторе if или loop
+                }
+
+                ReplaceInTable(lex.lextable, i + 1, end_pos, out);
+                i += (int)out.size();
+
+                break;
+            }
+
             case LEX_IF: {
-                if (token == LEX_LOOP || IsStatementStart(lex.lextable, i)) {
+                if (IsStatementStart(lex.lextable, i)) {
                     int scan = i + 1;
 
                     while (scan < lex.lextable.size &&
@@ -481,7 +499,7 @@ namespace Polish {
                     int end_pos = i;
 
                     if (!BuildPolishNotation(i, LEX_SEMICOLON, lex.lextable, lex.idtable, out, end_pos)) {
-                        throw ERROR_THROW_IN(410, line, 0); // Ошибка 410: Ошибка построения ОПЗ: некорректное арифметическое или логическое выражение
+                        throw ERROR_THROW_IN(410, line, 0); // Ошибка 410: Ошибка построения ПОЛИЗ: некорректное арифметическое или логическое выражение
                     }
 
                     ReplaceInTable(lex.lextable, i, end_pos, out);
