@@ -28,7 +28,7 @@ for %%F in (*.txt) do (
     if exist "out\!name!.out" del /q "out\!name!.out"
 
     if /i "%%F"=="00_ok_full.txt" (
-        echo 20 | "%EXE%" -in:%%F -log:logs\!name!.log -out:out\!name!.out > nul 2>&1
+        echo 20| "%EXE%" -in:%%F -log:logs\!name!.log -out:out\!name!.out > nul 2>&1
     ) else (
         "%EXE%" -in:%%F -log:logs\!name!.log -out:out\!name!.out > nul 2>&1
     )
